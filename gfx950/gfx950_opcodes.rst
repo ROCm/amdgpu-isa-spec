@@ -1,0 +1,8386 @@
+Opcodes
+=======
+
+DS
+--
+
+.. _amdgpu_synid_gfx950_op_ds_add_f32:
+
+**ds_add_f32**
+    Add two single-precision float values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_add_f64:
+
+**ds_add_f64**
+    Add a double-precision float value in the data register to a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_add_rtn_f32:
+
+**ds_add_rtn_f32**
+    Add two single-precision float values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_add_rtn_f64:
+
+**ds_add_rtn_f64**
+    Add a double-precision float value in the data register to a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_add_rtn_u32:
+
+**ds_add_rtn_u32**
+    Add two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_add_rtn_u64:
+
+**ds_add_rtn_u64**
+    Add two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_add_u32:
+
+**ds_add_u32**
+    Add two unsigned 32-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_add_u64:
+
+**ds_add_u64**
+    Add two unsigned 64-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_and_b32:
+
+**ds_and_b32**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_and_b64:
+
+**ds_and_b64**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_and_rtn_b32:
+
+**ds_and_rtn_b32**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_and_rtn_b64:
+
+**ds_and_rtn_b64**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_append:
+
+**ds_append**
+    Add (count_bits(exec_mask)) to the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS.  Return the pre-operation value to VGPRs.
+
+.. _amdgpu_synid_gfx950_op_ds_bpermute_b32:
+
+**ds_bpermute_b32**
+    Backward permute.  This does not access LDS memory and may be called even if no LDS memory is allocated to the wave.  It uses LDS hardware to implement an arbitrary swizzle across threads in a wavefront.  Note the address passed in is the thread ID multiplied by 4.  Note that EXEC mask is applied to both VGPR read and write.  If src_lane selects a disabled thread then zero is returned.  See also DS_PERMUTE_B32.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_b32:
+
+**ds_cmpst_b32**
+    Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_b64:
+
+**ds_cmpst_b64**
+    Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_f32:
+
+**ds_cmpst_f32**
+    Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_f64:
+
+**ds_cmpst_f64**
+    Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_rtn_b32:
+
+**ds_cmpst_rtn_b32**
+    Compare an unsigned 32-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_rtn_b64:
+
+**ds_cmpst_rtn_b64**
+    Compare an unsigned 64-bit integer value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_rtn_f32:
+
+**ds_cmpst_rtn_f32**
+    Compare a single-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_cmpst_rtn_f64:
+
+**ds_cmpst_rtn_f64**
+    Compare a double-precision float value in the data comparison register with a location in a data share, and modify the memory location with a value in the data source register if the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_ds_condxchg32_rtn_b64:
+
+**ds_condxchg32_rtn_b64**
+    Perform 2 conditional write exchanges, where each conditional write exchange writes a 32 bit value from a data register to a location in data share iff the most significant bit of the data value is set.
+
+.. _amdgpu_synid_gfx950_op_ds_consume:
+
+**ds_consume**
+    Subtract (count_bits(exec_mask)) from the value stored in DS memory at (M0.base + instr_offset) if GDS, or at instr_offset if LDS.  Return the pre-operation value to VGPRs.
+
+.. _amdgpu_synid_gfx950_op_ds_dec_rtn_u32:
+
+**ds_dec_rtn_u32**
+    Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_dec_rtn_u64:
+
+**ds_dec_rtn_u64**
+    Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_dec_u32:
+
+**ds_dec_u32**
+    Decrement an unsigned 32-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_ds_dec_u64:
+
+**ds_dec_u64**
+    Decrement an unsigned 64-bit integer value from a location in a data share with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_ds_inc_rtn_u32:
+
+**ds_inc_rtn_u32**
+    Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_inc_rtn_u64:
+
+**ds_inc_rtn_u64**
+    Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_inc_u32:
+
+**ds_inc_u32**
+    Increment an unsigned 32-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_ds_inc_u64:
+
+**ds_inc_u64**
+    Increment an unsigned 64-bit integer value from a location in a data share with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_f32:
+
+**ds_max_f32**
+    Select the maximum of two single-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_max_f64:
+
+**ds_max_f64**
+    Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_max_i32:
+
+**ds_max_i32**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_max_i64:
+
+**ds_max_i64**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_f32:
+
+**ds_max_rtn_f32**
+    Select the maximum of two single-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_f64:
+
+**ds_max_rtn_f64**
+    Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_i32:
+
+**ds_max_rtn_i32**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_i64:
+
+**ds_max_rtn_i64**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_u32:
+
+**ds_max_rtn_u32**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_rtn_u64:
+
+**ds_max_rtn_u64**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_max_u32:
+
+**ds_max_u32**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_max_u64:
+
+**ds_max_u64**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_f32:
+
+**ds_min_f32**
+    Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_f64:
+
+**ds_min_f64**
+    Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_i32:
+
+**ds_min_i32**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_i64:
+
+**ds_min_i64**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_f32:
+
+**ds_min_rtn_f32**
+    Select the minimum of two single-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_f64:
+
+**ds_min_rtn_f64**
+    Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_i32:
+
+**ds_min_rtn_i32**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_i64:
+
+**ds_min_rtn_i64**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_u32:
+
+**ds_min_rtn_u32**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_rtn_u64:
+
+**ds_min_rtn_u64**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_min_u32:
+
+**ds_min_u32**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_min_u64:
+
+**ds_min_u64**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a data share.  Update the data share with the selected value.
+
+.. _amdgpu_synid_gfx950_op_ds_mskor_b32:
+
+**ds_mskor_b32**
+    Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers.
+
+.. _amdgpu_synid_gfx950_op_ds_mskor_b64:
+
+**ds_mskor_b64**
+    Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers.
+
+.. _amdgpu_synid_gfx950_op_ds_mskor_rtn_b32:
+
+**ds_mskor_rtn_b32**
+    Calculate masked bitwise OR on an unsigned 32-bit integer location in a data share, given mask value and bits to OR in the data registers.
+
+.. _amdgpu_synid_gfx950_op_ds_mskor_rtn_b64:
+
+**ds_mskor_rtn_b64**
+    Calculate masked bitwise OR on an unsigned 64-bit integer location in a data share, given mask value and bits to OR in the data registers.
+
+.. _amdgpu_synid_gfx950_op_ds_nop:
+
+**ds_nop**
+    Do nothing.
+
+.. _amdgpu_synid_gfx950_op_ds_or_b32:
+
+**ds_or_b32**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_or_b64:
+
+**ds_or_b64**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_or_rtn_b32:
+
+**ds_or_rtn_b32**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_or_rtn_b64:
+
+**ds_or_rtn_b64**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_permute_b32:
+
+**ds_permute_b32**
+    Forward permute.  This does not access LDS memory and may be called even if no LDS memory is allocated to the wave.  It uses LDS to implement an arbitrary swizzle across threads in a wavefront.  Note the address passed in is the thread ID multiplied by 4.  If multiple sources map to the same destination lane, standard LDS arbitration rules determine which write wins.  See also DS_BPERMUTE_B32.
+
+.. _amdgpu_synid_gfx950_op_ds_pk_add_bf16:
+
+**ds_pk_add_bf16**
+    Add a packed 2-component BF16 float value in the data register to a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_pk_add_f16:
+
+**ds_pk_add_f16**
+    Add a packed 2-component half-precision float value in the data register to a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_pk_add_rtn_bf16:
+
+**ds_pk_add_rtn_bf16**
+    Add a packed 2-component BF16 float value in the data register to a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_pk_add_rtn_f16:
+
+**ds_pk_add_rtn_f16**
+    Add a packed 2-component half-precision float value in the data register to a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read2_b32:
+
+**ds_read2_b32**
+    Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read2_b64:
+
+**ds_read2_b64**
+    Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read2st64_b32:
+
+**ds_read2st64_b32**
+    Load 32 bits of data from one location in a data share and then 32 bits of data from a second location in a data share and store the results into a 64-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_read2st64_b64:
+
+**ds_read2st64_b64**
+    Load 64 bits of data from one location in a data share and then 64 bits of data from a second location in a data share and store the results into a 128-bit vector register. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_read_addtid_b32:
+
+**ds_read_addtid_b32**
+    Load 32 bits of data from a data share into a vector register.  The memory base address is provided as an immediate value and the lane ID is used as an offset.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b128:
+
+**ds_read_b128**
+    Load 128 bits of data from a data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b32:
+
+**ds_read_b32**
+    Load 32 bits of data from a data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b64:
+
+**ds_read_b64**
+    Load 64 bits of data from a data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b64_tr_b16:
+
+**ds_read_b64_tr_b16**
+    Read 64 bits of data per lane from data share.  Interpret the data as a matrix with 16 bit elements and transpose the matrix.  Store the result into vector registers.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b64_tr_b4:
+
+**ds_read_b64_tr_b4**
+    Read 64 bits of data per lane from data share.  Interpret the data as a matrix with 4 bit elements and transpose the matrix.  Store the result into vector registers.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b64_tr_b8:
+
+**ds_read_b64_tr_b8**
+    Read 64 bits of data per lane from data share.  Interpret the data as a matrix with 8 bit elements and transpose the matrix.  Store the result into vector registers.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b96:
+
+**ds_read_b96**
+    Load 96 bits of data from a data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_b96_tr_b6:
+
+**ds_read_b96_tr_b6**
+    Read 96 bits of data per lane from data share.  Interpret the data as a matrix with 6 bit elements and transpose the matrix.  Store the result into vector registers.
+
+.. _amdgpu_synid_gfx950_op_ds_read_i16:
+
+**ds_read_i16**
+    Load 16 bits of signed data from a data share, sign extend to 32 bits and store the result into  a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_i8:
+
+**ds_read_i8**
+    Load 8 bits of signed data from a data share, sign extend to 32 bits and store the result into  a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_i8_d16:
+
+**ds_read_i8_d16**
+    Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the low 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_i8_d16_hi:
+
+**ds_read_i8_d16_hi**
+    Load 8 bits of signed data from a data share, sign extend to 16 bits and store the result into the high 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u16:
+
+**ds_read_u16**
+    Load 16 bits of unsigned data from a data share, zero extend to 32 bits and store the result into  a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u16_d16:
+
+**ds_read_u16_d16**
+    Load 16 bits of unsigned data from a data share and store the result into the low 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u16_d16_hi:
+
+**ds_read_u16_d16_hi**
+    Load 16 bits of unsigned data from a data share and store the result into the high 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u8:
+
+**ds_read_u8**
+    Load 8 bits of unsigned data from a data share, zero extend to 32 bits and store the result into  a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u8_d16:
+
+**ds_read_u8_d16**
+    Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the low 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_read_u8_d16_hi:
+
+**ds_read_u8_d16_hi**
+    Load 8 bits of unsigned data from a data share, zero extend to 16 bits and store the result into the high 16 bits of a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_rsub_rtn_u32:
+
+**ds_rsub_rtn_u32**
+    Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_rsub_rtn_u64:
+
+**ds_rsub_rtn_u64**
+    Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_rsub_u32:
+
+**ds_rsub_u32**
+    Subtract an unsigned 32-bit integer value stored in a location in a data share from a value stored in the data register.
+
+.. _amdgpu_synid_gfx950_op_ds_rsub_u64:
+
+**ds_rsub_u64**
+    Subtract an unsigned 64-bit integer value stored in a location in a data share from a value stored in the data register.
+
+.. _amdgpu_synid_gfx950_op_ds_sub_rtn_u32:
+
+**ds_sub_rtn_u32**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_sub_rtn_u64:
+
+**ds_sub_rtn_u64**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_sub_u32:
+
+**ds_sub_u32**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_sub_u64:
+
+**ds_sub_u64**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_swizzle_b32:
+
+**ds_swizzle_b32**
+    Dword swizzle, no data is written to LDS memory.Swizzles input thread data based on offset mask and returns; note does not read or write the DS memory banks.Note that reading from an invalid thread results in 0x0.This opcode supports two specific modes, FFT and rotate, plus two basic modes which swizzle in groups of 4 or 32 consecutive threads.The FFT mode (offset >= 0xe000) swizzles the input based on offset[4:0] to support FFT calculation.  Example swizzles using input {1, 2, ...  20} are:@code Offset[4:0]: Swizzle
+ 0x00: {1,11,9,19,5,15,d,1d,3,13,b,1b,7,17,f,1f,2,12,a,1a,6,16,e,1e,4,14,c,1c,8,18,10,20}
+ 0x10: {1,9,5,d,3,b,7,f,2,a,6,e,4,c,8,10,11,19,15,1d,13,1b,17,1f,12,1a,16,1e,14,1c,18,20}
+ 0x1f: No swizzle @textThe rotate mode (offset >= 0xc000 and offset < 0xe000) rotates the input either left (offset[10] == 0) or right (offset[10] == 1) a number of threads equal to offset[9:5].  The rotate mode also uses a mask value which can alter the rotate result.  For example, mask == 1 swaps the odd threads across every other even thread (rotate left), or even threads across every other odd thread (rotate right).@code Offset[9:5]: Swizzle
+ 0x01, mask=0, rotate left: {2,3,4,5,6,7,8,9,a,b,c,d,e,f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d,1e,1f,20,1}
+ 0x01, mask=0, rotate right: {20,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d,1e,1f}
+ 0x01, mask=1, rotate left: {1,4,3,6,5,8,7,a,9,c,b,e,d,10,f,12,11,14,13,16,15,18,17,1a,19,1c,1b,1e,1d,20,1f,2}
+ 0x01, mask=1, rotate right: {1f,2,1,4,3,6,5,8,7,a,9,c,b,e,d,10,f,12,11,14,13,16,15,18,17,1a,19,1c,1b,1e,1d,20} @textIf offset < 0xc000, one of the basic swizzle modes is used based on offset[15].  If offset[15] == 1, groups of 4 consecutive threads are swizzled together.  If offset[15] == 0, all 32 threads are swizzled together.  The first basic swizzle mode (when offset[15] == 1) allows full data sharing between a group of 4 consecutive threads.  Any thread within the group of 4 can get data from any other thread within the group of 4, specified by the corresponding offset bits --- [1:0] for the first thread, [3:2] for the second thread, [5:4] for the third thread, [7:6] for the fourth thread.  Note that the offset bits apply to all groups of 4 within a wavefront; thus if offset[1:0] == 1, then thread0 grabs thread1, thread4 grabs thread5, etc.The second basic swizzle mode (when offset[15] == 0) allows limited data sharing between 32 consecutive threads.  In this case, the offset is used to specify a 5-bit xor-mask, 5-bit or-mask, and 5-bit and-mask used to generate a thread mapping. Note that the offset bits apply to each group of 32 within a wavefront.  The details of the thread mapping are listed below. Some example usages:SWAPX16 : xor_mask = 0x10, or_mask = 0x00, and_mask = 0x1fSWAPX8 : xor_mask = 0x08, or_mask = 0x00, and_mask = 0x1fSWAPX4 : xor_mask = 0x04, or_mask = 0x00, and_mask = 0x1fSWAPX2 : xor_mask = 0x02, or_mask = 0x00, and_mask = 0x1fSWAPX1 : xor_mask = 0x01, or_mask = 0x00, and_mask = 0x1fREVERSEX32 : xor_mask = 0x1f, or_mask = 0x00, and_mask = 0x1fREVERSEX16 : xor_mask = 0x0f, or_mask = 0x00, and_mask = 0x1fREVERSEX8 : xor_mask = 0x07, or_mask = 0x00, and_mask = 0x1fREVERSEX4 : xor_mask = 0x03, or_mask = 0x00, and_mask = 0x1fREVERSEX2 : xor_mask = 0x01 or_mask = 0x00, and_mask = 0x1fBCASTX32: xor_mask = 0x00, or_mask = thread, and_mask = 0x00BCASTX16: xor_mask = 0x00, or_mask = thread, and_mask = 0x10BCASTX8: xor_mask = 0x00, or_mask = thread, and_mask = 0x18BCASTX4: xor_mask = 0x00, or_mask = thread, and_mask = 0x1cBCASTX2: xor_mask = 0x00, or_mask = thread, and_mask = 0x1ePseudocode follows:@code\C offset = offset1:offset0;
+
+  if (offset >= 0xe000) {
+ 	// FFT decomposition
+ 	mask = offset[4:0];
+ 	for (i = 0; i < 64; i++) {
+ 		j = reverse_bits(i & 0x1f);
+ 		j = (j >> count_ones(mask));
+ 		j |= (i & mask);
+ 		j |= i & 0x20;
+ 		thread_out[i] = thread_valid[j] ? thread_in[j] : 0;
+ 	}\C  } elsif (offset >= 0xc000) {
+ 	// rotate
+ 	rotate = offset[9:5];
+ 	mask = offset[4:0];
+ 	if (offset[10]) {
+ 		rotate = -rotate;
+ 	}
+ 	for (i = 0; i < 64; i++) {
+ 		j = (i & mask) | ((i + rotate) & ~mask);
+ 		j |= i & 0x20;
+ 		thread_out[i] = thread_valid[j] ? thread_in[j] : 0;
+ 	}\C  } elsif (offset[15]) {
+ 	// full data sharing within 4 consecutive threads
+ 	for (i = 0; i < 64; i+=4) {
+ 		thread_out[i+0] = thread_valid[i+offset[1:0]]?thread_in[i+offset[1:0]]:0;
+ 		thread_out[i+1] = thread_valid[i+offset[3:2]]?thread_in[i+offset[3:2]]:0;
+ 		thread_out[i+2] = thread_valid[i+offset[5:4]]?thread_in[i+offset[5:4]]:0;
+ 		thread_out[i+3] = thread_valid[i+offset[7:6]]?thread_in[i+offset[7:6]]:0;
+ 	}\C  } else { // offset[15] == 0
+ 	// limited data sharing within 32 consecutive threads
+ 	xor_mask = offset[14:10];
+ 	or_mask = offset[9:5];
+ 	and_mask = offset[4:0];
+ 	for (i = 0; i < 64; i++) {
+ 		j = (((i & 0x1f) & and_mask) | or_mask) ^ xor_mask;
+ 		j |= (i & 0x20); // which group of 32
+ 		thread_out[i] = thread_valid[j] ? thread_in[j] : 0;
+ 	}
+ }\C
+
+.. _amdgpu_synid_gfx950_op_ds_wrap_rtn_b32:
+
+**ds_wrap_rtn_b32**
+    Given a minuend from a location in data share and a subtrahend from a vector register, subtract the two values <i>iff</i> the result is nonnegative; otherwise add a value from a second vector register to the memory location.  This calculation provides flexible wraparound semantics for subtraction.
+
+.. _amdgpu_synid_gfx950_op_ds_write2_b32:
+
+**ds_write2_b32**
+    Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write2_b64:
+
+**ds_write2_b64**
+    Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write2st64_b32:
+
+**ds_write2st64_b32**
+    Store 32 bits of data from one vector input register and then 32 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_write2st64_b64:
+
+**ds_write2st64_b64**
+    Store 64 bits of data from one vector input register and then 64 bits of data from a second vector input register into a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_write_addtid_b32:
+
+**ds_write_addtid_b32**
+    Store 32 bits of data from a vector input register into a data share.  The memory base address is provided as an immediate value and the lane ID is used as an offset.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b128:
+
+**ds_write_b128**
+    Store 128 bits of data from a vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b16:
+
+**ds_write_b16**
+    Store 16 bits of data from  a vector register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b16_d16_hi:
+
+**ds_write_b16_d16_hi**
+    Store 16 bits of data from the high bits of a vector register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b32:
+
+**ds_write_b32**
+    Store 32 bits of data from a vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b64:
+
+**ds_write_b64**
+    Store 64 bits of data from a vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b8:
+
+**ds_write_b8**
+    Store 8 bits of data from  a vector register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b8_d16_hi:
+
+**ds_write_b8_d16_hi**
+    Store 8 bits of data from the high bits of a vector register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_write_b96:
+
+**ds_write_b96**
+    Store 96 bits of data from a vector input register into a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg2_rtn_b32:
+
+**ds_wrxchg2_rtn_b32**
+    Swap two unsigned 32-bit integer values in the data registers with two locations in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg2_rtn_b64:
+
+**ds_wrxchg2_rtn_b64**
+    Swap two unsigned 64-bit integer values in the data registers with two locations in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg2st64_rtn_b32:
+
+**ds_wrxchg2st64_rtn_b32**
+    Swap two unsigned 32-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg2st64_rtn_b64:
+
+**ds_wrxchg2st64_rtn_b64**
+    Swap two unsigned 64-bit integer values in the data registers with two locations in a data share. Treat each offset as an index and multiply by a stride of 64 elements (256 bytes) to generate an offset for each DS address.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg_rtn_b32:
+
+**ds_wrxchg_rtn_b32**
+    Swap an unsigned 32-bit integer value in the data register with a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_wrxchg_rtn_b64:
+
+**ds_wrxchg_rtn_b64**
+    Swap an unsigned 64-bit integer value in the data register with a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_xor_b32:
+
+**ds_xor_b32**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_xor_b64:
+
+**ds_xor_b64**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share.
+
+.. _amdgpu_synid_gfx950_op_ds_xor_rtn_b32:
+
+**ds_xor_rtn_b32**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+.. _amdgpu_synid_gfx950_op_ds_xor_rtn_b64:
+
+**ds_xor_rtn_b64**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a data share. Store the original value from data share into a vector register.
+
+FLAT
+----
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_add:
+
+**flat_atomic_add**
+    Add two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_add_f32:
+
+**flat_atomic_add_f32**
+    Add a single-precision float value in the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_add_f64:
+
+**flat_atomic_add_f64**
+    Add a double-precision float value in the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_add_x2:
+
+**flat_atomic_add_x2**
+    Add two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_and:
+
+**flat_atomic_and**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_and_x2:
+
+**flat_atomic_and_x2**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_cmpswap:
+
+**flat_atomic_cmpswap**
+    Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the flat aperture.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the SC0 bit is set. @textNOTE: RETURN_DATA[1] is not modified.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_cmpswap_x2:
+
+**flat_atomic_cmpswap_x2**
+    Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the flat aperture.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from flat aperture into a vector register iff the SC0 bit is set. @textNOTE: RETURN_DATA[2:3] is not modified.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_dec:
+
+**flat_atomic_dec**
+    Decrement an unsigned 32-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_dec_x2:
+
+**flat_atomic_dec_x2**
+    Decrement an unsigned 64-bit integer value from a location in the flat aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_inc:
+
+**flat_atomic_inc**
+    Increment an unsigned 32-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_inc_x2:
+
+**flat_atomic_inc_x2**
+    Increment an unsigned 64-bit integer value from a location in the flat aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_max_f64:
+
+**flat_atomic_max_f64**
+    Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_min_f64:
+
+**flat_atomic_min_f64**
+    Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_or:
+
+**flat_atomic_or**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_or_x2:
+
+**flat_atomic_or_x2**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_pk_add_bf16:
+
+**flat_atomic_pk_add_bf16**
+    Add a packed 2-component BF16 float value in the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_pk_add_f16:
+
+**flat_atomic_pk_add_f16**
+    Add a packed 2-component half-precision float value in the data register to a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_smax:
+
+**flat_atomic_smax**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_smax_x2:
+
+**flat_atomic_smax_x2**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_smin:
+
+**flat_atomic_smin**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_smin_x2:
+
+**flat_atomic_smin_x2**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_sub:
+
+**flat_atomic_sub**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_sub_x2:
+
+**flat_atomic_sub_x2**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_swap:
+
+**flat_atomic_swap**
+    Swap an unsigned 32-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_swap_x2:
+
+**flat_atomic_swap_x2**
+    Swap an unsigned 64-bit integer value in the data register with a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_umax:
+
+**flat_atomic_umax**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_umax_x2:
+
+**flat_atomic_umax_x2**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_umin:
+
+**flat_atomic_umin**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_umin_x2:
+
+**flat_atomic_umin_x2**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the flat aperture.  Update the flat aperture with the selected value. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_xor:
+
+**flat_atomic_xor**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_atomic_xor_x2:
+
+**flat_atomic_xor_x2**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the flat aperture. Store the original value from flat aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_flat_load_dword:
+
+**flat_load_dword**
+    Load 32 bits of data from the flat aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_dwordx2:
+
+**flat_load_dwordx2**
+    Load 64 bits of data from the flat aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_dwordx3:
+
+**flat_load_dwordx3**
+    Load 96 bits of data from the flat aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_dwordx4:
+
+**flat_load_dwordx4**
+    Load 128 bits of data from the flat aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_sbyte:
+
+**flat_load_sbyte**
+    Load 8 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_sbyte_d16:
+
+**flat_load_sbyte_d16**
+    Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_sbyte_d16_hi:
+
+**flat_load_sbyte_d16_hi**
+    Load 8 bits of signed data from the flat aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_short_d16:
+
+**flat_load_short_d16**
+    Load 16 bits of unsigned data from the flat aperture and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_short_d16_hi:
+
+**flat_load_short_d16_hi**
+    Load 16 bits of unsigned data from the flat aperture and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_sshort:
+
+**flat_load_sshort**
+    Load 16 bits of signed data from the flat aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_ubyte:
+
+**flat_load_ubyte**
+    Load 8 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_ubyte_d16:
+
+**flat_load_ubyte_d16**
+    Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_ubyte_d16_hi:
+
+**flat_load_ubyte_d16_hi**
+    Load 8 bits of unsigned data from the flat aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_load_ushort:
+
+**flat_load_ushort**
+    Load 16 bits of unsigned data from the flat aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_flat_store_byte:
+
+**flat_store_byte**
+    Store 8 bits of data from a vector register into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_byte_d16_hi:
+
+**flat_store_byte_d16_hi**
+    Store 8 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_dword:
+
+**flat_store_dword**
+    Store 32 bits of data from vector input registers into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_dwordx2:
+
+**flat_store_dwordx2**
+    Store 64 bits of data from vector input registers into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_dwordx3:
+
+**flat_store_dwordx3**
+    Store 96 bits of data from vector input registers into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_dwordx4:
+
+**flat_store_dwordx4**
+    Store 128 bits of data from vector input registers into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_short:
+
+**flat_store_short**
+    Store 16 bits of data from a vector register into the flat aperture.
+
+.. _amdgpu_synid_gfx950_op_flat_store_short_d16_hi:
+
+**flat_store_short_d16_hi**
+    Store 16 bits of data from the high 16 bits of a 32-bit vector register into the flat aperture.
+
+FLAT_GLBL
+---------
+
+.. _amdgpu_synid_gfx950_op_global_atomic_add:
+
+**global_atomic_add**
+    Add two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_add_f32:
+
+**global_atomic_add_f32**
+    Add a single-precision float value in the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_add_f64:
+
+**global_atomic_add_f64**
+    Add a double-precision float value in the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_add_x2:
+
+**global_atomic_add_x2**
+    Add two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_and:
+
+**global_atomic_and**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_and_x2:
+
+**global_atomic_and_x2**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_cmpswap:
+
+**global_atomic_cmpswap**
+    Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the global aperture.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_cmpswap_x2:
+
+**global_atomic_cmpswap_x2**
+    Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the global aperture.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_dec:
+
+**global_atomic_dec**
+    Decrement an unsigned 32-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_dec_x2:
+
+**global_atomic_dec_x2**
+    Decrement an unsigned 64-bit integer value from a location in the global aperture with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_inc:
+
+**global_atomic_inc**
+    Increment an unsigned 32-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_inc_x2:
+
+**global_atomic_inc_x2**
+    Increment an unsigned 64-bit integer value from a location in the global aperture with wraparound to 0 if the value exceeds a value in the data register. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_max_f64:
+
+**global_atomic_max_f64**
+    Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_min_f64:
+
+**global_atomic_min_f64**
+    Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_or:
+
+**global_atomic_or**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_or_x2:
+
+**global_atomic_or_x2**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_pk_add_bf16:
+
+**global_atomic_pk_add_bf16**
+    Add a packed 2-component BF16 float value in the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_pk_add_f16:
+
+**global_atomic_pk_add_f16**
+    Add a packed 2-component half-precision float value in the data register to a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_smax:
+
+**global_atomic_smax**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_smax_x2:
+
+**global_atomic_smax_x2**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_smin:
+
+**global_atomic_smin**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_smin_x2:
+
+**global_atomic_smin_x2**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_sub:
+
+**global_atomic_sub**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_sub_x2:
+
+**global_atomic_sub_x2**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_swap:
+
+**global_atomic_swap**
+    Swap an unsigned 32-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_swap_x2:
+
+**global_atomic_swap_x2**
+    Swap an unsigned 64-bit integer value in the data register with a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_umax:
+
+**global_atomic_umax**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_umax_x2:
+
+**global_atomic_umax_x2**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_umin:
+
+**global_atomic_umin**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_umin_x2:
+
+**global_atomic_umin_x2**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the global aperture.  Update the global aperture with the selected value. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_xor:
+
+**global_atomic_xor**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_atomic_xor_x2:
+
+**global_atomic_xor_x2**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the global aperture. Store the original value from global aperture into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_global_load_dword:
+
+**global_load_dword**
+    Load 32 bits of data from the global aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_dwordx2:
+
+**global_load_dwordx2**
+    Load 64 bits of data from the global aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_dwordx3:
+
+**global_load_dwordx3**
+    Load 96 bits of data from the global aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_dwordx4:
+
+**global_load_dwordx4**
+    Load 128 bits of data from the global aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_dword:
+
+**global_load_lds_dword**
+    Load 32 bits of untyped data from the global aperture and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_dwordx3:
+
+**global_load_lds_dwordx3**
+    Untyped buffer load 3 dwords, store result into data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_dwordx4:
+
+**global_load_lds_dwordx4**
+    Untyped buffer load 4 dwords, store result into data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_sbyte:
+
+**global_load_lds_sbyte**
+    Load 8 bits of untyped data from the global aperture, sign extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_sshort:
+
+**global_load_lds_sshort**
+    Load 16 bits of untyped data from the global aperture, sign extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_ubyte:
+
+**global_load_lds_ubyte**
+    Load 8 bits of untyped data from the global aperture, zero extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_lds_ushort:
+
+**global_load_lds_ushort**
+    Load 16 bits of untyped data from the global aperture, zero extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_global_load_sbyte:
+
+**global_load_sbyte**
+    Load 8 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_sbyte_d16:
+
+**global_load_sbyte_d16**
+    Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_sbyte_d16_hi:
+
+**global_load_sbyte_d16_hi**
+    Load 8 bits of signed data from the global aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_short_d16:
+
+**global_load_short_d16**
+    Load 16 bits of unsigned data from the global aperture and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_short_d16_hi:
+
+**global_load_short_d16_hi**
+    Load 16 bits of unsigned data from the global aperture and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_sshort:
+
+**global_load_sshort**
+    Load 16 bits of signed data from the global aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_ubyte:
+
+**global_load_ubyte**
+    Load 8 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_ubyte_d16:
+
+**global_load_ubyte_d16**
+    Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_ubyte_d16_hi:
+
+**global_load_ubyte_d16_hi**
+    Load 8 bits of unsigned data from the global aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_global_load_ushort:
+
+**global_load_ushort**
+    Load 16 bits of unsigned data from the global aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_global_store_byte:
+
+**global_store_byte**
+    Store 8 bits of data from a vector register into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_byte_d16_hi:
+
+**global_store_byte_d16_hi**
+    Store 8 bits of data from the high 16 bits of a 32-bit vector register into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_dword:
+
+**global_store_dword**
+    Store 32 bits of data from vector input registers into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_dwordx2:
+
+**global_store_dwordx2**
+    Store 64 bits of data from vector input registers into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_dwordx3:
+
+**global_store_dwordx3**
+    Store 96 bits of data from vector input registers into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_dwordx4:
+
+**global_store_dwordx4**
+    Store 128 bits of data from vector input registers into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_short:
+
+**global_store_short**
+    Store 16 bits of data from a vector register into the global aperture.
+
+.. _amdgpu_synid_gfx950_op_global_store_short_d16_hi:
+
+**global_store_short_d16_hi**
+    Store 16 bits of data from the high 16 bits of a 32-bit vector register into the global aperture.
+
+FLAT_SCRATCH
+------------
+
+.. _amdgpu_synid_gfx950_op_scratch_load_dword:
+
+**scratch_load_dword**
+    Load 32 bits of data from the scratch aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_dwordx2:
+
+**scratch_load_dwordx2**
+    Load 64 bits of data from the scratch aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_dwordx3:
+
+**scratch_load_dwordx3**
+    Load 96 bits of data from the scratch aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_dwordx4:
+
+**scratch_load_dwordx4**
+    Load 128 bits of data from the scratch aperture into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_lds_dword:
+
+**scratch_load_lds_dword**
+    Load 32 bits of untyped data from the scratch aperture and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_lds_sbyte:
+
+**scratch_load_lds_sbyte**
+    Load 8 bits of untyped data from the scratch aperture, sign extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_lds_sshort:
+
+**scratch_load_lds_sshort**
+    Load 16 bits of untyped data from the scratch aperture, sign extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_lds_ubyte:
+
+**scratch_load_lds_ubyte**
+    Load 8 bits of untyped data from the scratch aperture, zero extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_lds_ushort:
+
+**scratch_load_lds_ushort**
+    Load 16 bits of untyped data from the scratch aperture, zero extend to 32 bits and store the result into a data share.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_sbyte:
+
+**scratch_load_sbyte**
+    Load 8 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_sbyte_d16:
+
+**scratch_load_sbyte_d16**
+    Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_sbyte_d16_hi:
+
+**scratch_load_sbyte_d16_hi**
+    Load 8 bits of signed data from the scratch aperture, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_short_d16:
+
+**scratch_load_short_d16**
+    Load 16 bits of unsigned data from the scratch aperture and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_short_d16_hi:
+
+**scratch_load_short_d16_hi**
+    Load 16 bits of unsigned data from the scratch aperture and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_sshort:
+
+**scratch_load_sshort**
+    Load 16 bits of signed data from the scratch aperture, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_ubyte:
+
+**scratch_load_ubyte**
+    Load 8 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_ubyte_d16:
+
+**scratch_load_ubyte_d16**
+    Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_ubyte_d16_hi:
+
+**scratch_load_ubyte_d16_hi**
+    Load 8 bits of unsigned data from the scratch aperture, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_load_ushort:
+
+**scratch_load_ushort**
+    Load 16 bits of unsigned data from the scratch aperture, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_byte:
+
+**scratch_store_byte**
+    Store 8 bits of data from a vector register into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_byte_d16_hi:
+
+**scratch_store_byte_d16_hi**
+    Store 8 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_dword:
+
+**scratch_store_dword**
+    Store 32 bits of data from vector input registers into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_dwordx2:
+
+**scratch_store_dwordx2**
+    Store 64 bits of data from vector input registers into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_dwordx3:
+
+**scratch_store_dwordx3**
+    Store 96 bits of data from vector input registers into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_dwordx4:
+
+**scratch_store_dwordx4**
+    Store 128 bits of data from vector input registers into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_short:
+
+**scratch_store_short**
+    Store 16 bits of data from a vector register into the scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_scratch_store_short_d16_hi:
+
+**scratch_store_short_d16_hi**
+    Store 16 bits of data from the high 16 bits of a 32-bit vector register into the scratch aperture.
+
+MTBUF
+-----
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_d16_x:
+
+**tbuffer_load_format_d16_x**
+    Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_d16_xy:
+
+**tbuffer_load_format_d16_xy**
+    Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_d16_xyz:
+
+**tbuffer_load_format_d16_xyz**
+    Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_d16_xyzw:
+
+**tbuffer_load_format_d16_xyzw**
+    Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_x:
+
+**tbuffer_load_format_x**
+    Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_xy:
+
+**tbuffer_load_format_xy**
+    Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_xyz:
+
+**tbuffer_load_format_xyz**
+    Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_load_format_xyzw:
+
+**tbuffer_load_format_xyzw**
+    Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_d16_x:
+
+**tbuffer_store_format_d16_x**
+    Convert 16 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_d16_xy:
+
+**tbuffer_store_format_d16_xy**
+    Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_d16_xyz:
+
+**tbuffer_store_format_d16_xyz**
+    Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_d16_xyzw:
+
+**tbuffer_store_format_d16_xyzw**
+    Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_x:
+
+**tbuffer_store_format_x**
+    Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_xy:
+
+**tbuffer_store_format_xy**
+    Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_xyz:
+
+**tbuffer_store_format_xyz**
+    Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_tbuffer_store_format_xyzw:
+
+**tbuffer_store_format_xyzw**
+    Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+MUBUF
+-----
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_add:
+
+**buffer_atomic_add**
+    Add two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_add_f32:
+
+**buffer_atomic_add_f32**
+    Add a single-precision float value in the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_add_f64:
+
+**buffer_atomic_add_f64**
+    Add a double-precision float value in the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_add_x2:
+
+**buffer_atomic_add_x2**
+    Add two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_and:
+
+**buffer_atomic_and**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_and_x2:
+
+**buffer_atomic_and_x2**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_cmpswap:
+
+**buffer_atomic_cmpswap**
+    Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a buffer surface.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_cmpswap_x2:
+
+**buffer_atomic_cmpswap_x2**
+    Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a buffer surface.  Modify the memory location with a value in the data source register iff the comparison is equal. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_dec:
+
+**buffer_atomic_dec**
+    Decrement an unsigned 32-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_dec_x2:
+
+**buffer_atomic_dec_x2**
+    Decrement an unsigned 64-bit integer value from a location in a buffer surface with wraparound to a value in the data register if the decrement yields a negative value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_inc:
+
+**buffer_atomic_inc**
+    Increment an unsigned 32-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_inc_x2:
+
+**buffer_atomic_inc_x2**
+    Increment an unsigned 64-bit integer value from a location in a buffer surface with wraparound to 0 if the value exceeds a value in the data register. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_max_f64:
+
+**buffer_atomic_max_f64**
+    Select the maximum of two double-precision float inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_min_f64:
+
+**buffer_atomic_min_f64**
+    Select the minimum of two double-precision float inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_or:
+
+**buffer_atomic_or**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_or_x2:
+
+**buffer_atomic_or_x2**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_pk_add_bf16:
+
+**buffer_atomic_pk_add_bf16**
+    Add a packed 2-component BF16 float value in the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_pk_add_f16:
+
+**buffer_atomic_pk_add_f16**
+    Add a packed 2-component half-precision float value in the data register to a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_smax:
+
+**buffer_atomic_smax**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_smax_x2:
+
+**buffer_atomic_smax_x2**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_smin:
+
+**buffer_atomic_smin**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_smin_x2:
+
+**buffer_atomic_smin_x2**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_sub:
+
+**buffer_atomic_sub**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_sub_x2:
+
+**buffer_atomic_sub_x2**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_swap:
+
+**buffer_atomic_swap**
+    Swap an unsigned 32-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_swap_x2:
+
+**buffer_atomic_swap_x2**
+    Swap an unsigned 64-bit integer value in the data register with a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_umax:
+
+**buffer_atomic_umax**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_umax_x2:
+
+**buffer_atomic_umax_x2**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_umin:
+
+**buffer_atomic_umin**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_umin_x2:
+
+**buffer_atomic_umin_x2**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a buffer surface.  Update the buffer surface with the selected value. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_xor:
+
+**buffer_atomic_xor**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_atomic_xor_x2:
+
+**buffer_atomic_xor_x2**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a buffer surface. Store the original value from buffer surface into a vector register iff the SC0 bit is set.
+
+.. _amdgpu_synid_gfx950_op_buffer_inv:
+
+**buffer_inv**
+    Invalidate CU and/or L2 cache depending on sc0 and sc1 bits.  Returns ACK to shader.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_dword:
+
+**buffer_load_dword**
+    Load 32 bits of data from a buffer surface into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_dwordx2:
+
+**buffer_load_dwordx2**
+    Load 64 bits of data from a buffer surface into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_dwordx3:
+
+**buffer_load_dwordx3**
+    Load 96 bits of data from a buffer surface into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_dwordx4:
+
+**buffer_load_dwordx4**
+    Load 128 bits of data from a buffer surface into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_d16_hi_x:
+
+**buffer_load_format_d16_hi_x**
+    Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the high 16 bits of a 32-bit vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_d16_x:
+
+**buffer_load_format_d16_x**
+    Load 1-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into the low 16 bits of a 32-bit vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_d16_xy:
+
+**buffer_load_format_d16_xy**
+    Load 2-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_d16_xyz:
+
+**buffer_load_format_d16_xyz**
+    Load 3-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_d16_xyzw:
+
+**buffer_load_format_d16_xyzw**
+    Load 4-component formatted data from a buffer surface, convert the data to packed 16 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_x:
+
+**buffer_load_format_x**
+    Load 1-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_xy:
+
+**buffer_load_format_xy**
+    Load 2-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_xyz:
+
+**buffer_load_format_xyz**
+    Load 3-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_format_xyzw:
+
+**buffer_load_format_xyzw**
+    Load 4-component formatted data from a buffer surface, convert the data to 32 bit integral or floating point format, then store the result into a vector register.  The resource descriptor specifies the data format of the surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_sbyte:
+
+**buffer_load_sbyte**
+    Load 8 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_sbyte_d16:
+
+**buffer_load_sbyte_d16**
+    Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_sbyte_d16_hi:
+
+**buffer_load_sbyte_d16_hi**
+    Load 8 bits of signed data from a buffer surface, sign extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_short_d16:
+
+**buffer_load_short_d16**
+    Load 16 bits of unsigned data from a buffer surface and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_short_d16_hi:
+
+**buffer_load_short_d16_hi**
+    Load 16 bits of unsigned data from a buffer surface and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_sshort:
+
+**buffer_load_sshort**
+    Load 16 bits of signed data from a buffer surface, sign extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_ubyte:
+
+**buffer_load_ubyte**
+    Load 8 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_ubyte_d16:
+
+**buffer_load_ubyte_d16**
+    Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the low 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_ubyte_d16_hi:
+
+**buffer_load_ubyte_d16_hi**
+    Load 8 bits of unsigned data from a buffer surface, zero extend to 16 bits and store the result into the high 16 bits of a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_load_ushort:
+
+**buffer_load_ushort**
+    Load 16 bits of unsigned data from a buffer surface, zero extend to 32 bits and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_byte:
+
+**buffer_store_byte**
+    Store 8 bits of data from a vector register into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_byte_d16_hi:
+
+**buffer_store_byte_d16_hi**
+    Store 8 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_dword:
+
+**buffer_store_dword**
+    Store 32 bits of data from vector input registers into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_dwordx2:
+
+**buffer_store_dwordx2**
+    Store 64 bits of data from vector input registers into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_dwordx3:
+
+**buffer_store_dwordx3**
+    Store 96 bits of data from vector input registers into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_dwordx4:
+
+**buffer_store_dwordx4**
+    Store 128 bits of data from vector input registers into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_d16_hi_x:
+
+**buffer_store_format_d16_hi_x**
+    Convert 16 bits of data from the high 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_d16_x:
+
+**buffer_store_format_d16_x**
+    Convert 16 bits of data from the low 16 bits of a 32-bit vector input register into 1-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_d16_xy:
+
+**buffer_store_format_d16_xy**
+    Convert 32 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_d16_xyz:
+
+**buffer_store_format_d16_xyz**
+    Convert 48 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_d16_xyzw:
+
+**buffer_store_format_d16_xyzw**
+    Convert 64 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_x:
+
+**buffer_store_format_x**
+    Convert 32 bits of data from vector input registers into 1-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_xy:
+
+**buffer_store_format_xy**
+    Convert 64 bits of data from vector input registers into 2-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_xyz:
+
+**buffer_store_format_xyz**
+    Convert 96 bits of data from vector input registers into 3-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_format_xyzw:
+
+**buffer_store_format_xyzw**
+    Convert 128 bits of data from vector input registers into 4-component formatted data and store the data into a buffer surface.  The instruction specifies the data format of the surface, overriding the resource descriptor.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_short:
+
+**buffer_store_short**
+    Store 16 bits of data from a vector register into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_store_short_d16_hi:
+
+**buffer_store_short_d16_hi**
+    Store 16 bits of data from the high 16 bits of a 32-bit vector register into a buffer surface.
+
+.. _amdgpu_synid_gfx950_op_buffer_wbl2:
+
+**buffer_wbl2**
+    Write back L2 cache.  Returns ACK to shader.
+
+SMEM
+----
+
+.. _amdgpu_synid_gfx950_op_s_atc_probe:
+
+**s_atc_probe**
+    Probe or prefetch an address into the scalar data cache.
+
+.. _amdgpu_synid_gfx950_op_s_atc_probe_buffer:
+
+**s_atc_probe_buffer**
+    Probe or prefetch an address into the scalar data cache.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_add:
+
+**s_atomic_add**
+    Add two unsigned 32-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_add_x2:
+
+**s_atomic_add_x2**
+    Add two unsigned 64-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_and:
+
+**s_atomic_and**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_and_x2:
+
+**s_atomic_and_x2**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_cmpswap:
+
+**s_atomic_cmpswap**
+    Compare two unsigned 32-bit integer values stored in the data comparison register and a location in the scalar memory.  Modify the memory location with a value in the data source register iff the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_cmpswap_x2:
+
+**s_atomic_cmpswap_x2**
+    Compare two unsigned 64-bit integer values stored in the data comparison register and a location in the scalar memory.  Modify the memory location with a value in the data source register iff the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_dec:
+
+**s_atomic_dec**
+    Decrement an unsigned 32-bit integer value from a location in the scalar memory with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_dec_x2:
+
+**s_atomic_dec_x2**
+    Decrement an unsigned 64-bit integer value from a location in the scalar memory with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_inc:
+
+**s_atomic_inc**
+    Increment an unsigned 32-bit integer value from a location in the scalar memory with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_inc_x2:
+
+**s_atomic_inc_x2**
+    Increment an unsigned 64-bit integer value from a location in the scalar memory with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_or:
+
+**s_atomic_or**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_or_x2:
+
+**s_atomic_or_x2**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_smax:
+
+**s_atomic_smax**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_smax_x2:
+
+**s_atomic_smax_x2**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_smin:
+
+**s_atomic_smin**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_smin_x2:
+
+**s_atomic_smin_x2**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_sub:
+
+**s_atomic_sub**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_sub_x2:
+
+**s_atomic_sub_x2**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_swap:
+
+**s_atomic_swap**
+    Swap an unsigned 32-bit integer value in the data register with a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_swap_x2:
+
+**s_atomic_swap_x2**
+    Swap an unsigned 64-bit integer value in the data register with a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_umax:
+
+**s_atomic_umax**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_umax_x2:
+
+**s_atomic_umax_x2**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_umin:
+
+**s_atomic_umin**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_umin_x2:
+
+**s_atomic_umin_x2**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in the scalar memory.  Update the scalar memory with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_xor:
+
+**s_atomic_xor**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_atomic_xor_x2:
+
+**s_atomic_xor_x2**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_add:
+
+**s_buffer_atomic_add**
+    Add two unsigned 32-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_add_x2:
+
+**s_buffer_atomic_add_x2**
+    Add two unsigned 64-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_and:
+
+**s_buffer_atomic_and**
+    Calculate bitwise AND given two unsigned 32-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_and_x2:
+
+**s_buffer_atomic_and_x2**
+    Calculate bitwise AND given two unsigned 64-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_cmpswap:
+
+**s_buffer_atomic_cmpswap**
+    Compare two unsigned 32-bit integer values stored in the data comparison register and a location in a scalar buffer surface.  Modify the memory location with a value in the data source register iff the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_cmpswap_x2:
+
+**s_buffer_atomic_cmpswap_x2**
+    Compare two unsigned 64-bit integer values stored in the data comparison register and a location in a scalar buffer surface.  Modify the memory location with a value in the data source register iff the comparison is equal.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_dec:
+
+**s_buffer_atomic_dec**
+    Decrement an unsigned 32-bit integer value from a location in a scalar buffer surface with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_dec_x2:
+
+**s_buffer_atomic_dec_x2**
+    Decrement an unsigned 64-bit integer value from a location in a scalar buffer surface with wraparound to a value in the data register if the decrement yields a negative value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_inc:
+
+**s_buffer_atomic_inc**
+    Increment an unsigned 32-bit integer value from a location in a scalar buffer surface with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_inc_x2:
+
+**s_buffer_atomic_inc_x2**
+    Increment an unsigned 64-bit integer value from a location in a scalar buffer surface with wraparound to 0 if the value exceeds a value in the data register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_or:
+
+**s_buffer_atomic_or**
+    Calculate bitwise OR given two unsigned 32-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_or_x2:
+
+**s_buffer_atomic_or_x2**
+    Calculate bitwise OR given two unsigned 64-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_smax:
+
+**s_buffer_atomic_smax**
+    Select the maximum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_smax_x2:
+
+**s_buffer_atomic_smax_x2**
+    Select the maximum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_smin:
+
+**s_buffer_atomic_smin**
+    Select the minimum of two signed 32-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_smin_x2:
+
+**s_buffer_atomic_smin_x2**
+    Select the minimum of two signed 64-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_sub:
+
+**s_buffer_atomic_sub**
+    Subtract an unsigned 32-bit integer value stored in the data register from a value stored in a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_sub_x2:
+
+**s_buffer_atomic_sub_x2**
+    Subtract an unsigned 64-bit integer value stored in the data register from a value stored in a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_swap:
+
+**s_buffer_atomic_swap**
+    Swap an unsigned 32-bit integer value in the data register with a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_swap_x2:
+
+**s_buffer_atomic_swap_x2**
+    Swap an unsigned 64-bit integer value in the data register with a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_umax:
+
+**s_buffer_atomic_umax**
+    Select the maximum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_umax_x2:
+
+**s_buffer_atomic_umax_x2**
+    Select the maximum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_umin:
+
+**s_buffer_atomic_umin**
+    Select the minimum of two unsigned 32-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_umin_x2:
+
+**s_buffer_atomic_umin_x2**
+    Select the minimum of two unsigned 64-bit integer inputs, given two values stored in the data register and a location in a scalar buffer surface.  Update the scalar buffer with the selected value.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_xor:
+
+**s_buffer_atomic_xor**
+    Calculate bitwise XOR given two unsigned 32-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_atomic_xor_x2:
+
+**s_buffer_atomic_xor_x2**
+    Calculate bitwise XOR given two unsigned 64-bit integer values stored in the data register and a location in a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_load_dword:
+
+**s_buffer_load_dword**
+    Load 32 bits of data from a scalar buffer surface into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_load_dwordx16:
+
+**s_buffer_load_dwordx16**
+    Load 512 bits of data from a scalar buffer surface into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_load_dwordx2:
+
+**s_buffer_load_dwordx2**
+    Load 64 bits of data from a scalar buffer surface into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_load_dwordx4:
+
+**s_buffer_load_dwordx4**
+    Load 128 bits of data from a scalar buffer surface into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_load_dwordx8:
+
+**s_buffer_load_dwordx8**
+    Load 256 bits of data from a scalar buffer surface into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_store_dword:
+
+**s_buffer_store_dword**
+    Store 32 bits of data from a scalar register into a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_store_dwordx2:
+
+**s_buffer_store_dwordx2**
+    Store 64 bits of data from a scalar register into a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_buffer_store_dwordx4:
+
+**s_buffer_store_dwordx4**
+    Store 128 bits of data from a scalar register into a scalar buffer surface.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_discard:
+
+**s_dcache_discard**
+    Discard one dirty scalar data L0 cache line.  A cache line is 64 bytes.  Typically, dirty cachelines (one which have been written by the shader) are written back to memory, but this instruction allows the shader to invalidate and not write back cachelines which it has previously written.  This is a performance optimization to be used when the shader knows it no longer needs that data.  Address is calculated the same as S_STORE_DWORD, except the 6 LSBs are ignored to get the 64 byte aligned address.  LGKM count is incremented by 1 for this opcode.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_discard_x2:
+
+**s_dcache_discard_x2**
+    Discard two consecutive dirty scalar data L0 cache lines.  A cache line is 64 bytes.  Typically, dirty cachelines (one which have been written by the shader) are written back to memory, but this instruction allows the shader to invalidate and not write back cachelines which it has previously written.  This is a performance optimization to be used when the shader knows it no longer needs that data.  Address is calculated the same as S_STORE_DWORD, except the 6 LSBs are ignored to get the 64 byte aligned address.  LGKM count is incremented by 2 for this opcode.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_inv:
+
+**s_dcache_inv**
+    Invalidate the scalar data L0 cache.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_inv_vol:
+
+**s_dcache_inv_vol**
+    Invalidate the scalar data L0 cache volatile lines.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_wb:
+
+**s_dcache_wb**
+    Write back dirty data in the scalar data L0 cache.
+
+.. _amdgpu_synid_gfx950_op_s_dcache_wb_vol:
+
+**s_dcache_wb_vol**
+    Write back dirty data in the scalar data L0 cache volatile lines.
+
+.. _amdgpu_synid_gfx950_op_s_load_dword:
+
+**s_load_dword**
+    Load 32 bits of data from the scalar memory into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_load_dwordx16:
+
+**s_load_dwordx16**
+    Load 512 bits of data from the scalar memory into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_load_dwordx2:
+
+**s_load_dwordx2**
+    Load 64 bits of data from the scalar memory into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_load_dwordx4:
+
+**s_load_dwordx4**
+    Load 128 bits of data from the scalar memory into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_load_dwordx8:
+
+**s_load_dwordx8**
+    Load 256 bits of data from the scalar memory into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_memrealtime:
+
+**s_memrealtime**
+    Return current 64-bit RTC.
+
+.. _amdgpu_synid_gfx950_op_s_memtime:
+
+**s_memtime**
+    Return current 64-bit timestamp.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_load_dword:
+
+**s_scratch_load_dword**
+    Load 32 bits of data from the scalar scratch aperture into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_load_dwordx2:
+
+**s_scratch_load_dwordx2**
+    Load 64 bits of data from the scalar scratch aperture into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_load_dwordx4:
+
+**s_scratch_load_dwordx4**
+    Load 128 bits of data from the scalar scratch aperture into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_store_dword:
+
+**s_scratch_store_dword**
+    Store 32 bits of data from a scalar register into the scalar scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_store_dwordx2:
+
+**s_scratch_store_dwordx2**
+    Store 64 bits of data from a scalar register into the scalar scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_s_scratch_store_dwordx4:
+
+**s_scratch_store_dwordx4**
+    Store 128 bits of data from a scalar register into the scalar scratch aperture.
+
+.. _amdgpu_synid_gfx950_op_s_store_dword:
+
+**s_store_dword**
+    Store 32 bits of data from a scalar register into the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_store_dwordx2:
+
+**s_store_dwordx2**
+    Store 64 bits of data from a scalar register into the scalar memory.
+
+.. _amdgpu_synid_gfx950_op_s_store_dwordx4:
+
+**s_store_dwordx4**
+    Store 128 bits of data from a scalar register into the scalar memory.
+
+SOP1
+----
+
+.. _amdgpu_synid_gfx950_op_s_abs_i32:
+
+**s_abs_i32**
+    Compute the absolute value of a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_and_saveexec_b64:
+
+**s_and_saveexec_b64**
+    Calculate bitwise AND on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_andn1_saveexec_b64:
+
+**s_andn1_saveexec_b64**
+    Calculate bitwise AND on the EXEC mask and the negation of the scalar input, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_andn1_wrexec_b64:
+
+**s_andn1_wrexec_b64**
+    Calculate bitwise AND on the EXEC mask and the negation of the scalar input, store the calculated result into the EXEC mask and also into the scalar destination register, and set SCC iff the calculated result is nonzero.  Unlike the SAVEEXEC series of opcodes, the value written to destination SGPRs is the result of the bitwise-op result.  EXEC and the destination SGPRs have the same value at the end of this instruction.  This instruction is intended to help accelerate waterfalling.
+
+.. _amdgpu_synid_gfx950_op_s_andn2_saveexec_b64:
+
+**s_andn2_saveexec_b64**
+    Calculate bitwise AND on the scalar input and the negation of the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_andn2_wrexec_b64:
+
+**s_andn2_wrexec_b64**
+    Calculate bitwise AND on the scalar input and the negation of the EXEC mask, store the calculated result into the EXEC mask and also into the scalar destination register, and set SCC iff the calculated result is nonzero.  Unlike the SAVEEXEC series of opcodes, the value written to destination SGPRs is the result of the bitwise-op result.  EXEC and the destination SGPRs have the same value at the end of this instruction.  This instruction is intended to help accelerate waterfalling.
+
+.. _amdgpu_synid_gfx950_op_s_bcnt0_i32_b32:
+
+**s_bcnt0_i32_b32**
+    Count the number of "0" bits in a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bcnt0_i32_b64:
+
+**s_bcnt0_i32_b64**
+    Count the number of "0" bits in a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bcnt1_i32_b32:
+
+**s_bcnt1_i32_b32**
+    Count the number of "1" bits in a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bcnt1_i32_b64:
+
+**s_bcnt1_i32_b64**
+    Count the number of "1" bits in a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bitreplicate_b64_b32:
+
+**s_bitreplicate_b64_b32**
+    Substitute each bit of a 32 bit scalar input with two instances of itself and store the result into a 64 bit scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_bitset0_b32:
+
+**s_bitset0_b32**
+    Given a bit offset in a scalar input, set the indicated bit in the destination scalar register to 0.
+
+.. _amdgpu_synid_gfx950_op_s_bitset0_b64:
+
+**s_bitset0_b64**
+    Given a bit offset in a scalar input, set the indicated bit in the destination scalar register to 0.
+
+.. _amdgpu_synid_gfx950_op_s_bitset1_b32:
+
+**s_bitset1_b32**
+    Given a bit offset in a scalar input, set the indicated bit in the destination scalar register to 1.
+
+.. _amdgpu_synid_gfx950_op_s_bitset1_b64:
+
+**s_bitset1_b64**
+    Given a bit offset in a scalar input, set the indicated bit in the destination scalar register to 1.
+
+.. _amdgpu_synid_gfx950_op_s_brev_b32:
+
+**s_brev_b32**
+    Reverse the order of bits in a scalar input and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_brev_b64:
+
+**s_brev_b64**
+    Reverse the order of bits in a scalar input and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_join:
+
+**s_cbranch_join**
+    Conditional branch join point (end of conditional branch block).  S0 is saved CSP value.  See S_CBRANCH_G_FORK and S_CBRANCH_I_FORK for related instructions.
+
+.. _amdgpu_synid_gfx950_op_s_cmov_b32:
+
+**s_cmov_b32**
+    Move scalar input into a scalar register iff SCC is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_cmov_b64:
+
+**s_cmov_b64**
+    Move scalar input into a scalar register iff SCC is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_ff0_i32_b32:
+
+**s_ff0_i32_b32**
+    Count the number of trailing "1" bits before the first "0" in a scalar input and store the result into a scalar register.  Store -1 if there are no "0" bits in the input.
+
+.. _amdgpu_synid_gfx950_op_s_ff0_i32_b64:
+
+**s_ff0_i32_b64**
+    Count the number of trailing "1" bits before the first "0" in a scalar input and store the result into a scalar register.  Store -1 if there are no "0" bits in the input.
+
+.. _amdgpu_synid_gfx950_op_s_ff1_i32_b32:
+
+**s_ff1_i32_b32**
+    Count the number of trailing "0" bits before the first "1" in a scalar input and store the result into a scalar register.  Store -1 if there are no "1" bits in the input.
+
+.. _amdgpu_synid_gfx950_op_s_ff1_i32_b64:
+
+**s_ff1_i32_b64**
+    Count the number of trailing "0" bits before the first "1" in a scalar input and store the result into a scalar register.  Store -1 if there are no "1" bits in the input.
+
+.. _amdgpu_synid_gfx950_op_s_flbit_i32:
+
+**s_flbit_i32**
+    Count the number of leading bits that are the same as the sign bit of a scalar input and store the result into a scalar register.  Store -1 if all input bits are the same.
+
+.. _amdgpu_synid_gfx950_op_s_flbit_i32_b32:
+
+**s_flbit_i32_b32**
+    Count the number of leading "0" bits before the first "1" in a scalar input and store the result into a scalar register.  Store -1 if there are no "1" bits.
+
+.. _amdgpu_synid_gfx950_op_s_flbit_i32_b64:
+
+**s_flbit_i32_b64**
+    Count the number of leading "0" bits before the first "1" in a scalar input and store the result into a scalar register.  Store -1 if there are no "1" bits.
+
+.. _amdgpu_synid_gfx950_op_s_flbit_i32_i64:
+
+**s_flbit_i32_i64**
+    Count the number of leading bits that are the same as the sign bit of a scalar input and store the result into a scalar register.  Store -1 if all input bits are the same.
+
+.. _amdgpu_synid_gfx950_op_s_getpc_b64:
+
+**s_getpc_b64**
+    Store the address of the next instruction to a scalar register.  The byte address of the instruction immediately <emph>following</> this instruction is saved to the destination.
+
+.. _amdgpu_synid_gfx950_op_s_mov_b32:
+
+**s_mov_b32**
+    Move scalar input into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_mov_b64:
+
+**s_mov_b64**
+    Move scalar input into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_movreld_b32:
+
+**s_movreld_b32**
+    Move data from a scalar input into a relatively-indexed scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_movreld_b64:
+
+**s_movreld_b64**
+    Move data from a scalar input into a relatively-indexed scalar register.  The index in M0.u and the operand address in DST.u must be even for this operation.
+
+.. _amdgpu_synid_gfx950_op_s_movrels_b32:
+
+**s_movrels_b32**
+    Move data from a relatively-indexed scalar register into another scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_movrels_b64:
+
+**s_movrels_b64**
+    Move data from a relatively-indexed scalar register into another scalar register.  The index in M0.u and the operand address in SRC0.u must be even for this operation.
+
+.. _amdgpu_synid_gfx950_op_s_nand_saveexec_b64:
+
+**s_nand_saveexec_b64**
+    Calculate bitwise NAND on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.
+
+.. _amdgpu_synid_gfx950_op_s_nor_saveexec_b64:
+
+**s_nor_saveexec_b64**
+    Calculate bitwise NOR on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.
+
+.. _amdgpu_synid_gfx950_op_s_not_b32:
+
+**s_not_b32**
+    Calculate bitwise negation on a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_not_b64:
+
+**s_not_b64**
+    Calculate bitwise negation on a scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_or_saveexec_b64:
+
+**s_or_saveexec_b64**
+    Calculate bitwise OR on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_orn1_saveexec_b64:
+
+**s_orn1_saveexec_b64**
+    Calculate bitwise OR on the EXEC mask and the negation of the scalar input, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_orn2_saveexec_b64:
+
+**s_orn2_saveexec_b64**
+    Calculate bitwise OR on the scalar input and the negation of the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+.. _amdgpu_synid_gfx950_op_s_quadmask_b32:
+
+**s_quadmask_b32**
+    Reduce a pixel mask from the scalar input into a quad mask, store the result in a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_quadmask_b64:
+
+**s_quadmask_b64**
+    Reduce a pixel mask from the scalar input into a quad mask, store the result in a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_rfe_b64:
+
+**s_rfe_b64**
+    Return from the exception handler.  Clear the wave's PRIV bit and then jump to an address specified by the scalar input.  The argument is a byte address of the instruction to jump to; this address is likely derived from the state passed into the trap handler.  This instruction may only be used within a trap handler.
+
+.. _amdgpu_synid_gfx950_op_s_set_gpr_idx_idx:
+
+**s_set_gpr_idx_idx**
+    Set the index used in vector GPR indexing.  S_SET_GPR_IDX_ON, S_SET_GPR_IDX_OFF, S_SET_GPR_IDX_MODE and S_SET_GPR_IDX_IDX are related instructions.
+
+.. _amdgpu_synid_gfx950_op_s_setpc_b64:
+
+**s_setpc_b64**
+    Jump to an address specified in a scalar register.  The argument is a byte address of the instruction to jump to.
+
+.. _amdgpu_synid_gfx950_op_s_sext_i32_i16:
+
+**s_sext_i32_i16**
+    Sign extend a signed 16 bit scalar input to 32 bits and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_sext_i32_i8:
+
+**s_sext_i32_i8**
+    Sign extend a signed 8 bit scalar input to 32 bits and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_swappc_b64:
+
+**s_swappc_b64**
+    Store the address of the next instruction to a scalar register and then jump to an address specified in the scalar input.  The argument is a byte address of the instruction to jump to.  The byte address of the instruction immediately <emph>following</> this instruction is saved to the destination.
+
+.. _amdgpu_synid_gfx950_op_s_wqm_b32:
+
+**s_wqm_b32**
+    Given an active pixel mask in a scalar input, calculate whole quad mode mask for that input, store the result into a scalar register and set SCC iff the result is nonzero.  In whole quad mode, if any pixel in a quad is active then all pixels of the quad are marked active.
+
+.. _amdgpu_synid_gfx950_op_s_wqm_b64:
+
+**s_wqm_b64**
+    Given an active pixel mask in a scalar input, calculate whole quad mode mask for that input, store the result into a scalar register and set SCC iff the result is nonzero.  In whole quad mode, if any pixel in a quad is active then all pixels of the quad are marked active.
+
+.. _amdgpu_synid_gfx950_op_s_xnor_saveexec_b64:
+
+**s_xnor_saveexec_b64**
+    Calculate bitwise XNOR on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.
+
+.. _amdgpu_synid_gfx950_op_s_xor_saveexec_b64:
+
+**s_xor_saveexec_b64**
+    Calculate bitwise XOR on the scalar input and the EXEC mask, store the calculated result into the EXEC mask, set SCC iff the calculated result is nonzero and store the <i>original</i> value of the EXEC mask into the scalar destination register.  The original EXEC mask is saved to the destination SGPRs before the bitwise operation is performed.
+
+SOP2
+----
+
+.. _amdgpu_synid_gfx950_op_s_absdiff_i32:
+
+**s_absdiff_i32**
+    Calculate the absolute value of difference between two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_add_i32:
+
+**s_add_i32**
+    Add two signed 32-bit integer inputs, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_add_u32:
+
+**s_add_u32**
+    Add two unsigned 32-bit integer inputs, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_addc_u32:
+
+**s_addc_u32**
+    Add two unsigned 32-bit integer inputs and a carry-in bit from SCC, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_and_b32:
+
+**s_and_b32**
+    Calculate bitwise AND on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_and_b64:
+
+**s_and_b64**
+    Calculate bitwise AND on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_andn2_b32:
+
+**s_andn2_b32**
+    Calculate bitwise AND with the first input and the negation of the second input, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_andn2_b64:
+
+**s_andn2_b64**
+    Calculate bitwise AND with the first input and the negation of the second input, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_ashr_i32:
+
+**s_ashr_i32**
+    Given a shift count in the second scalar input, calculate the arithmetic shift right (preserving sign bit) of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_ashr_i64:
+
+**s_ashr_i64**
+    Given a shift count in the second scalar input, calculate the arithmetic shift right (preserving sign bit) of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bfe_i32:
+
+**s_bfe_i32**
+    Extract a signed bitfield from the first input using field offset and size encoded in the second input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bfe_i64:
+
+**s_bfe_i64**
+    Extract a signed bitfield from the first input using field offset and size encoded in the second input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bfe_u32:
+
+**s_bfe_u32**
+    Extract an unsigned bitfield from the first input using field offset and size encoded in the second input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bfe_u64:
+
+**s_bfe_u64**
+    Extract an unsigned bitfield from the first input using field offset and size encoded in the second input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_bfm_b32:
+
+**s_bfm_b32**
+    Calculate a bitfield mask given a field offset and size and store the result in a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_bfm_b64:
+
+**s_bfm_b64**
+    Calculate a bitfield mask given a field offset and size and store the result in a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_g_fork:
+
+**s_cbranch_g_fork**
+    Conditional branch using branch-stack.  S0 = compare mask (VCC or any SGPR) and S1 = 64-bit byte address of target instruction.  See also S_CBRANCH_JOIN.
+
+.. _amdgpu_synid_gfx950_op_s_cselect_b32:
+
+**s_cselect_b32**
+    Select the first input if SCC is true otherwise select the second input, then store the selected input into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_cselect_b64:
+
+**s_cselect_b64**
+    Select the first input if SCC is true otherwise select the second input, then store the selected input into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_lshl1_add_u32:
+
+**s_lshl1_add_u32**
+    Calculate the logical shift left of the first input by 1, then add the second input, store the result into a scalar register and set SCC iff the summation results in an unsigned overflow.
+
+.. _amdgpu_synid_gfx950_op_s_lshl2_add_u32:
+
+**s_lshl2_add_u32**
+    Calculate the logical shift left of the first input by 2, then add the second input, store the result into a scalar register and set SCC iff the summation results in an unsigned overflow.
+
+.. _amdgpu_synid_gfx950_op_s_lshl3_add_u32:
+
+**s_lshl3_add_u32**
+    Calculate the logical shift left of the first input by 3, then add the second input, store the result into a scalar register and set SCC iff the summation results in an unsigned overflow.
+
+.. _amdgpu_synid_gfx950_op_s_lshl4_add_u32:
+
+**s_lshl4_add_u32**
+    Calculate the logical shift left of the first input by 4, then add the second input, store the result into a scalar register and set SCC iff the summation results in an unsigned overflow.
+
+.. _amdgpu_synid_gfx950_op_s_lshl_b32:
+
+**s_lshl_b32**
+    Given a shift count in the second scalar input, calculate the logical shift left of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_lshl_b64:
+
+**s_lshl_b64**
+    Given a shift count in the second scalar input, calculate the logical shift left of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_lshr_b32:
+
+**s_lshr_b32**
+    Given a shift count in the second scalar input, calculate the logical shift right of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_lshr_b64:
+
+**s_lshr_b64**
+    Given a shift count in the second scalar input, calculate the logical shift right of the first scalar input, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_max_i32:
+
+**s_max_i32**
+    Select the maximum of two signed 32-bit integer inputs, store the selected value into a scalar register and set SCC iff the first value is selected.
+
+.. _amdgpu_synid_gfx950_op_s_max_u32:
+
+**s_max_u32**
+    Select the maximum of two unsigned 32-bit integer inputs, store the selected value into a scalar register and set SCC iff the first value is selected.
+
+.. _amdgpu_synid_gfx950_op_s_min_i32:
+
+**s_min_i32**
+    Select the minimum of two signed 32-bit integer inputs, store the selected value into a scalar register and set SCC iff the first value is selected.
+
+.. _amdgpu_synid_gfx950_op_s_min_u32:
+
+**s_min_u32**
+    Select the minimum of two unsigned 32-bit integer inputs, store the selected value into a scalar register and set SCC iff the first value is selected.
+
+.. _amdgpu_synid_gfx950_op_s_mul_hi_i32:
+
+**s_mul_hi_i32**
+    Multiply two signed integers and store the high 32 bits of the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_mul_hi_u32:
+
+**s_mul_hi_u32**
+    Multiply two unsigned integers and store the high 32 bits of the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_mul_i32:
+
+**s_mul_i32**
+    Multiply two signed 32-bit integer inputs and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_nand_b32:
+
+**s_nand_b32**
+    Calculate bitwise NAND on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_nand_b64:
+
+**s_nand_b64**
+    Calculate bitwise NAND on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_nor_b32:
+
+**s_nor_b32**
+    Calculate bitwise NOR on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_nor_b64:
+
+**s_nor_b64**
+    Calculate bitwise NOR on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_or_b32:
+
+**s_or_b32**
+    Calculate bitwise OR on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_or_b64:
+
+**s_or_b64**
+    Calculate bitwise OR on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_orn2_b32:
+
+**s_orn2_b32**
+    Calculate bitwise OR with the first input and the negation of the second input, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_orn2_b64:
+
+**s_orn2_b64**
+    Calculate bitwise OR with the first input and the negation of the second input, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_pack_hh_b32_b16:
+
+**s_pack_hh_b32_b16**
+    Pack two 16-bit scalar values into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_pack_lh_b32_b16:
+
+**s_pack_lh_b32_b16**
+    Pack two 16-bit scalar values into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_pack_ll_b32_b16:
+
+**s_pack_ll_b32_b16**
+    Pack two 16-bit scalar values into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_rfe_restore_b64:
+
+**s_rfe_restore_b64**
+    Return from exception handler and continue.  This instruction may only be used within a trap handler.
+
+.. _amdgpu_synid_gfx950_op_s_sub_i32:
+
+**s_sub_i32**
+    Subtract the second signed 32-bit integer input from the first input, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_sub_u32:
+
+**s_sub_u32**
+    Subtract the second unsigned 32-bit integer input from the first input, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_subb_u32:
+
+**s_subb_u32**
+    Subtract the second unsigned 32-bit integer input from the first input, subtract the carry-in bit, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_xnor_b32:
+
+**s_xnor_b32**
+    Calculate bitwise XNOR on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_xnor_b64:
+
+**s_xnor_b64**
+    Calculate bitwise XNOR on two scalar inputs, store the result into a scalar register and set SCC if the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_xor_b32:
+
+**s_xor_b32**
+    Calculate bitwise XOR on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_xor_b64:
+
+**s_xor_b64**
+    Calculate bitwise XOR on two scalar inputs, store the result into a scalar register and set SCC iff the result is nonzero.
+
+SOPC
+----
+
+.. _amdgpu_synid_gfx950_op_s_bitcmp0_b32:
+
+**s_bitcmp0_b32**
+    Extract a bit from the first scalar input based on an index in the second scalar input, and set SCC to 1 iff the extracted bit is equal to 0.
+
+.. _amdgpu_synid_gfx950_op_s_bitcmp0_b64:
+
+**s_bitcmp0_b64**
+    Extract a bit from the first scalar input based on an index in the second scalar input, and set SCC to 1 iff the extracted bit is equal to 0.
+
+.. _amdgpu_synid_gfx950_op_s_bitcmp1_b32:
+
+**s_bitcmp1_b32**
+    Extract a bit from the first scalar input based on an index in the second scalar input, and set SCC to 1 iff the extracted bit is equal to 1.
+
+.. _amdgpu_synid_gfx950_op_s_bitcmp1_b64:
+
+**s_bitcmp1_b64**
+    Extract a bit from the first scalar input based on an index in the second scalar input, and set SCC to 1 iff the extracted bit is equal to 1.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_eq_i32:
+
+**s_cmp_eq_i32**
+    Set SCC to 1 iff the first scalar input is equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_eq_u32:
+
+**s_cmp_eq_u32**
+    Set SCC to 1 iff the first scalar input is equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_eq_u64:
+
+**s_cmp_eq_u64**
+    Set SCC to 1 iff the first scalar input is equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_ge_i32:
+
+**s_cmp_ge_i32**
+    Set SCC to 1 iff the first scalar input is greater than or equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_ge_u32:
+
+**s_cmp_ge_u32**
+    Set SCC to 1 iff the first scalar input is greater than or equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_gt_i32:
+
+**s_cmp_gt_i32**
+    Set SCC to 1 iff the first scalar input is greater than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_gt_u32:
+
+**s_cmp_gt_u32**
+    Set SCC to 1 iff the first scalar input is greater than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_le_i32:
+
+**s_cmp_le_i32**
+    Set SCC to 1 iff the first scalar input is less than or equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_le_u32:
+
+**s_cmp_le_u32**
+    Set SCC to 1 iff the first scalar input is less than or equal to the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_lg_i32:
+
+**s_cmp_lg_i32**
+    Set SCC to 1 iff the first scalar input is less than or greater than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_lg_u32:
+
+**s_cmp_lg_u32**
+    Set SCC to 1 iff the first scalar input is less than or greater than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_lg_u64:
+
+**s_cmp_lg_u64**
+    Set SCC to 1 iff the first scalar input is less than or greater than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_lt_i32:
+
+**s_cmp_lt_i32**
+    Set SCC to 1 iff the first scalar input is less than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_cmp_lt_u32:
+
+**s_cmp_lt_u32**
+    Set SCC to 1 iff the first scalar input is less than the second scalar input.
+
+.. _amdgpu_synid_gfx950_op_s_set_gpr_idx_on:
+
+**s_set_gpr_idx_on**
+    Enable GPR indexing mode.  Vector operations after this perform relative GPR addressing based on the contents of M0.  The index is specified in the SRC0 operand.  The raw bits of the SRC1 field are read and used to set the enable bits.  S1[0] = VSRC0_REL, S1[1] = VSRC1_REL, S1[2] = VSRC2_REL and S1[3] = VDST_REL.  S_SET_GPR_IDX_ON, S_SET_GPR_IDX_OFF, S_SET_GPR_IDX_MODE and S_SET_GPR_IDX_IDX are related instructions.
+
+.. _amdgpu_synid_gfx950_op_s_setvskip:
+
+**s_setvskip**
+    Enables or disables VSKIP mode.  When VSKIP is enabled, no VOP*/M*BUF/MIMG/DS/FLAT instructions are issued.  Note that VSKIPped memory instructions do not manipulate the waitcnt counters; as a result, if there are outstanding memory requests the shader may want to issue S_WAITCNT 0 prior to enabling VSKIP, otherwise the shader must be careful not to count VSKIPped instructions in waitcnt calculations.
+
+SOPK
+----
+
+.. _amdgpu_synid_gfx950_op_s_addk_i32:
+
+**s_addk_i32**
+    Add a scalar input and the sign extension of a literal 16-bit constant, store the result into a scalar register and store the carry-out bit into SCC.
+
+.. _amdgpu_synid_gfx950_op_s_call_b64:
+
+**s_call_b64**
+    Store the address of the next instruction to a scalar register and then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.  The byte address of the instruction immediately <emph>following</> this instruction is saved to the destination.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_i_fork:
+
+**s_cbranch_i_fork**
+    Conditional branch using branch-stack.  S0 = compare mask (VCC or any SGPR), and SIMM16 = signed DWORD branch offset relative to next instruction.  See also S_CBRANCH_JOIN.
+
+.. _amdgpu_synid_gfx950_op_s_cmovk_i32:
+
+**s_cmovk_i32**
+    Move the sign extension of a literal 16-bit constant into a scalar register iff SCC is nonzero.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_eq_i32:
+
+**s_cmpk_eq_i32**
+    Set SCC to 1 iff scalar input is equal to the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_eq_u32:
+
+**s_cmpk_eq_u32**
+    Set SCC to 1 iff scalar input is equal to the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_ge_i32:
+
+**s_cmpk_ge_i32**
+    Set SCC to 1 iff scalar input is greater than or equal to the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_ge_u32:
+
+**s_cmpk_ge_u32**
+    Set SCC to 1 iff scalar input is greater than or equal to the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_gt_i32:
+
+**s_cmpk_gt_i32**
+    Set SCC to 1 iff scalar input is greater than the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_gt_u32:
+
+**s_cmpk_gt_u32**
+    Set SCC to 1 iff scalar input is greater than the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_le_i32:
+
+**s_cmpk_le_i32**
+    Set SCC to 1 iff scalar input is less than or equal to the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_le_u32:
+
+**s_cmpk_le_u32**
+    Set SCC to 1 iff scalar input is less than or equal to the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_lg_i32:
+
+**s_cmpk_lg_i32**
+    Set SCC to 1 iff scalar input is less than or greater than the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_lg_u32:
+
+**s_cmpk_lg_u32**
+    Set SCC to 1 iff scalar input is less than or greater than the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_lt_i32:
+
+**s_cmpk_lt_i32**
+    Set SCC to 1 iff scalar input is less than the sign extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_cmpk_lt_u32:
+
+**s_cmpk_lt_u32**
+    Set SCC to 1 iff scalar input is less than the zero extension of a literal 16-bit constant.
+
+.. _amdgpu_synid_gfx950_op_s_getreg_b32:
+
+**s_getreg_b32**
+    Read some or all of a hardware register into the LSBs of destination.
+
+.. _amdgpu_synid_gfx950_op_s_movk_i32:
+
+**s_movk_i32**
+    Sign extend a literal 16-bit constant and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_mulk_i32:
+
+**s_mulk_i32**
+    Multiply a scalar input with the sign extension of a literal 16-bit constant and store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_s_setreg_b32:
+
+**s_setreg_b32**
+    Write some or all of the LSBs of source argument into a hardware register.
+
+.. _amdgpu_synid_gfx950_op_s_setreg_imm32_b32:
+
+**s_setreg_imm32_b32**
+    Write some or all of the LSBs of a 32-bit literal constant into a hardware register; this instruction requires a 32-bit literal constant.
+
+SOPP
+----
+
+.. _amdgpu_synid_gfx950_op_s_barrier:
+
+**s_barrier**
+    Synchronize waves within a threadgroup.  If not all waves of the threadgroup have been created yet, waits for entire group before proceeding.  If some waves in the threadgroup have already terminated, this waits on only the surviving waves.  Barriers are legal inside trap handlers.  Barrier instructions do not wait for any counters to go to zero before issuing.  If the barrier is being used to protect an outstanding memory operation use the appropriate S_WAITCNT instruction before the barrier.
+
+.. _amdgpu_synid_gfx950_op_s_branch:
+
+**s_branch**
+    Jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_cdbgsys:
+
+**s_cbranch_cdbgsys**
+    If the system debug flag is set then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_cdbgsys_and_user:
+
+**s_cbranch_cdbgsys_and_user**
+    If the system and user debug flag are set then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_cdbgsys_or_user:
+
+**s_cbranch_cdbgsys_or_user**
+    If the system or user debug flag is set then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_cdbguser:
+
+**s_cbranch_cdbguser**
+    If the user debug flag is set then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_execnz:
+
+**s_cbranch_execnz**
+    If EXECZ is 0 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_execz:
+
+**s_cbranch_execz**
+    If EXECZ is 1 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_scc0:
+
+**s_cbranch_scc0**
+    If SCC is 0 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_scc1:
+
+**s_cbranch_scc1**
+    If SCC is 1 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_vccnz:
+
+**s_cbranch_vccnz**
+    If VCCZ is 0 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_cbranch_vccz:
+
+**s_cbranch_vccz**
+    If VCCZ is 1 then jump to a constant offset relative to the current PC.  The literal argument is a signed DWORD offset relative to the PC of the next instruction.
+
+.. _amdgpu_synid_gfx950_op_s_decperflevel:
+
+**s_decperflevel**
+    Decrement performance counter specified in SIMM16[3:0] by 1.
+
+.. _amdgpu_synid_gfx950_op_s_endpgm:
+
+**s_endpgm**
+    End of program;   terminate wavefront.  The hardware implicitly executes <opcode>S_WAITCNT</> 0 before executing this instruction. See <opcode>S_ENDPGM_SAVED</> for the context-switch version of this instruction. @if{SHOW_GRAPHICS} See <opcode>S_ENDPGM_ORDERED_PS_DONE</> for the POPS critical region version of this instruction.@endif
+
+.. _amdgpu_synid_gfx950_op_s_endpgm_ordered_ps_done:
+
+**s_endpgm_ordered_ps_done**
+    End of program;  signal that a wave has exited its POPS critical section and terminate wavefront.  The hardware implicitly executes <opcode>S_WAITCNT</> 0 before executing this instruction. This instruction is an optimization that combines <opcode>S_SENDMSG</> MSG_ORDERED_PS_DONE and <opcode>S_ENDPGM</>; there may be cases where the message needs to be sent separately, in which case the shader can be terminated with a normal S_ENDPGM instruction. See <opcode>S_ENDPGM</> for additional variants.
+
+.. _amdgpu_synid_gfx950_op_s_endpgm_saved:
+
+**s_endpgm_saved**
+    End of program; signal that a wave has been saved by the context-switch trap handler and  terminate wavefront.  The hardware implicitly executes <opcode>S_WAITCNT</> 0 before executing this instruction. See <opcode>S_ENDPGM</> for additional variants.
+
+.. _amdgpu_synid_gfx950_op_s_icache_inv:
+
+**s_icache_inv**
+    Invalidate entire first level instruction cache.  There must be 16 separate S_NOP instructions or a jump/branch instruction after this instruction to ensure the internal instruction buffers are also invalidated.  @if{SHOW_AMDONLY} The number of S_NOPs required depends on the size of the shader instruction buffer, which in current generations is 16 DWORDs long.  Older architectures had a 12 DWORD instruction buffer and in those architectures, 12 S_NOP instructions were sufficient. @endif
+
+.. _amdgpu_synid_gfx950_op_s_incperflevel:
+
+**s_incperflevel**
+    Increment performance counter specified in SIMM16[3:0] by 1.
+
+.. _amdgpu_synid_gfx950_op_s_nop:
+
+**s_nop**
+    Do nothing.  Delay issue of next instruction by a small, fixed amount.  Insert 0..15 wait states based on SIMM16[3:0].  0x0 means the next instruction can issue on the next clock, 0xf means the next instruction can issue 16 clocks later.
+
+.. _amdgpu_synid_gfx950_op_s_sendmsg:
+
+**s_sendmsg**
+    Send a message upstream to graphics control hardware .  SIMM16[9:0] contains the message type.
+
+.. _amdgpu_synid_gfx950_op_s_sendmsghalt:
+
+**s_sendmsghalt**
+    Send a message upstream to graphics control hardware and then HALT the wavefront.  SIMM16[9:0] contains the message type.
+
+.. _amdgpu_synid_gfx950_op_s_set_gpr_idx_mode:
+
+**s_set_gpr_idx_mode**
+    Modify the mode used for vector GPR indexing.The raw contents of the source field are read and used to set the enable bits. SIMM16[0] = VSRC0_REL, SIMM16[1] = VSRC1_REL, SIMM16[2] = VSRC2_REL and SIMM16[3] = VDST_REL.S_SET_GPR_IDX_ON, S_SET_GPR_IDX_OFF, S_SET_GPR_IDX_MODE and S_SET_GPR_IDX_IDX are related instructions.
+
+.. _amdgpu_synid_gfx950_op_s_set_gpr_idx_off:
+
+**s_set_gpr_idx_off**
+    Clear GPR indexing mode.  Vector operations after this do not perform relative GPR addressing regardless of the contents of M0.  This instruction does not modify M0.S_SET_GPR_IDX_ON, S_SET_GPR_IDX_OFF, S_SET_GPR_IDX_MODE and S_SET_GPR_IDX_IDX are related instructions.
+
+.. _amdgpu_synid_gfx950_op_s_set_valu_coexec_mode:
+
+**s_set_valu_coexec_mode**
+    Set the vector ALU co-execution mode to the value encoded in SIMM16[1:0] for the next VALU instruction.  The co-execution mode is cleared to zero after the next VALU instruction is issued.  SIMM16[0]: Execute next VALU instruction in isolation, Compares to global config SQ_CONFIG1.DISABLE_VALU_COEXEC.  SIMM16[1]: Allocate 1 additional VGPR to both even/odd VGPR reservation for next VALU instruction, Compares to global config bit SQ_CONFIG1.VGPR_ARB_PLUS1.
+
+.. _amdgpu_synid_gfx950_op_s_sethalt:
+
+**s_sethalt**
+    Set or clear the HALT status bit.  Set HALT bit to value of SIMM16[0]; 1 = halt, 0 = clear HALT bit.  The halt flag is ignored while PRIV == 1 (inside trap handlers) but the shader halts after the handler returns if HALT is still set at that time.
+
+.. _amdgpu_synid_gfx950_op_s_setkill:
+
+**s_setkill**
+    Kill this wave if the least significant bit of the immediate constant is 1.  Used primarily for debugging kill wave host command behavior.
+
+.. _amdgpu_synid_gfx950_op_s_setprio:
+
+**s_setprio**
+    Change wave user priority.  User settable wave priority is set to SIMM16[1:0].  0 is the lowest priority and 3 is the highest.  The overall wave priority is {SPIPrio[1:0], UserPrio[1:0], WaveAge[3:0]}.  @if{SHOW_AMDONLY} Note that non-MI programs compute a different wave priority base on the sum of SysPrio and UserPrio. @endif
+
+.. _amdgpu_synid_gfx950_op_s_sleep:
+
+**s_sleep**
+    Cause a wave to sleep for up to ~8000 clocks.  The wave sleeps for (64*(SIMM16[6:0]-1) ..  64*SIMM16[6:0]) clocks.  The exact amount of delay is approximate.  Compare with S_NOP.  When SIMM16[6:0] is zero then no sleep occurs.
+
+.. _amdgpu_synid_gfx950_op_s_trap:
+
+**s_trap**
+    Enter the trap handler.  This instruction may be generated internally as well in response to a host trap (HT = 1) or an exception.  TrapID 0 is reserved for hardware use and should not be used in a shader-generated trap.
+
+.. _amdgpu_synid_gfx950_op_s_ttracedata:
+
+**s_ttracedata**
+    Send M0 as user data to the thread trace stream.
+
+.. _amdgpu_synid_gfx950_op_s_waitcnt:
+
+**s_waitcnt**
+    Wait for the counts of outstanding local data share, vector memory and export instructions to be at or below the specified levels.  @code SIMM16[3:0] = vmcount (vector memory operations) lower bits [3:0],SIMM16[6:4] = export/mem-write-data count,SIMM16[11:8] = LGKMcnt (scalar-mem/GDS/LDS count),SIMM16[15:14] = vmcount (vector memory operations) upper bits [5:4].@text
+
+.. _amdgpu_synid_gfx950_op_s_wakeup:
+
+**s_wakeup**
+    Allow a wave to 'ping' all the other waves in its threadgroup to force them to wake up early from an <opcode>S_SLEEP</> instruction.  The ping is ignored if the waves are not sleeping.  This allows for efficient polling on a memory location.  The waves which are polling can sit in a long S_SLEEP between memory reads, but the wave which writes the value can tell them all to wake up early now that the data is available.  This method is also safe from races since any waves that miss the ping resume when they complete their S_SLEEP.  If the wave executing S_WAKEUP is in a threadgroup (in_tg set), then it wakes up all waves associated with the same threadgroup ID.  Otherwise, S_WAKEUP is treated as an <opcode>S_NOP</>.
+
+VOP1
+----
+
+.. _amdgpu_synid_gfx950_op_v_accvgpr_mov_b32:
+
+**v_accvgpr_mov_b32**
+    Move data from one accumulator register to another accumulator register.
+
+.. _amdgpu_synid_gfx950_op_v_accvgpr_mov_b32_dpp:
+
+**v_accvgpr_mov_b32_dpp**
+    See v_accvgpr_mov_b32.
+
+.. _amdgpu_synid_gfx950_op_v_accvgpr_mov_b32_sdwa:
+
+**v_accvgpr_mov_b32_sdwa**
+    See v_accvgpr_mov_b32.
+
+.. _amdgpu_synid_gfx950_op_v_bfrev_b32:
+
+**v_bfrev_b32**
+    Reverse the order of bits in a vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bfrev_b32_dpp:
+
+**v_bfrev_b32_dpp**
+    See v_bfrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_bfrev_b32_sdwa:
+
+**v_bfrev_b32_sdwa**
+    See v_bfrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f16:
+
+**v_ceil_f16**
+    Round the half-precision float input up to next integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f16_dpp:
+
+**v_ceil_f16_dpp**
+    See v_ceil_f16.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f16_sdwa:
+
+**v_ceil_f16_sdwa**
+    See v_ceil_f16.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f32:
+
+**v_ceil_f32**
+    Round the single-precision float input up to next integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f32_dpp:
+
+**v_ceil_f32_dpp**
+    See v_ceil_f32.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f32_sdwa:
+
+**v_ceil_f32_sdwa**
+    See v_ceil_f32.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f64:
+
+**v_ceil_f64**
+    Round the double-precision float input up to next integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ceil_f64_dpp:
+
+**v_ceil_f64_dpp**
+    See v_ceil_f64.
+
+.. _amdgpu_synid_gfx950_op_v_clrexcp:
+
+**v_clrexcp**
+    Clear this wave's exception state in the vector ALU.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f16:
+
+**v_cos_f16**
+    Calculate the trigonometric cosine of a half-precision float value using IEEE rules and store the result into a vector register.  The operand is calculated by scaling the vector input by 2 PI.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f16_dpp:
+
+**v_cos_f16_dpp**
+    See v_cos_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f16_sdwa:
+
+**v_cos_f16_sdwa**
+    See v_cos_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f32:
+
+**v_cos_f32**
+    Calculate the trigonometric cosine of a single-precision float value using IEEE rules and store the result into a vector register.  The operand is calculated by scaling the vector input by 2 PI.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f32_dpp:
+
+**v_cos_f32_dpp**
+    See v_cos_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cos_f32_sdwa:
+
+**v_cos_f32_sdwa**
+    See v_cos_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_f32:
+
+**v_cvt_f16_f32**
+    Convert from a single-precision float input to a half-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_f32_dpp:
+
+**v_cvt_f16_f32_dpp**
+    See v_cvt_f16_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_f32_sdwa:
+
+**v_cvt_f16_f32_sdwa**
+    See v_cvt_f16_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_i16:
+
+**v_cvt_f16_i16**
+    Convert from a signed 16-bit integer input to a half-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_i16_dpp:
+
+**v_cvt_f16_i16_dpp**
+    See v_cvt_f16_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_i16_sdwa:
+
+**v_cvt_f16_i16_sdwa**
+    See v_cvt_f16_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_u16:
+
+**v_cvt_f16_u16**
+    Convert from an unsigned 16-bit integer input to a half-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_u16_dpp:
+
+**v_cvt_f16_u16_dpp**
+    See v_cvt_f16_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f16_u16_sdwa:
+
+**v_cvt_f16_u16_sdwa**
+    See v_cvt_f16_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf16:
+
+**v_cvt_f32_bf16**
+    Convert from a BF16 float input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf16_dpp:
+
+**v_cvt_f32_bf16_dpp**
+    See v_cvt_f32_bf16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf16_sdwa:
+
+**v_cvt_f32_bf16_sdwa**
+    See v_cvt_f32_bf16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf8:
+
+**v_cvt_f32_bf8**
+    Convert from a BF8 float input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf8_dpp:
+
+**v_cvt_f32_bf8_dpp**
+    See v_cvt_f32_bf8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_bf8_sdwa:
+
+**v_cvt_f32_bf8_sdwa**
+    See v_cvt_f32_bf8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_f16:
+
+**v_cvt_f32_f16**
+    Convert from a half-precision float input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_f16_dpp:
+
+**v_cvt_f32_f16_dpp**
+    See v_cvt_f32_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_f16_sdwa:
+
+**v_cvt_f32_f16_sdwa**
+    See v_cvt_f32_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_f64:
+
+**v_cvt_f32_f64**
+    Convert from a double-precision float input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_f64_dpp:
+
+**v_cvt_f32_f64_dpp**
+    See v_cvt_f32_f64.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_fp8:
+
+**v_cvt_f32_fp8**
+    Convert from an FP8 float input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_fp8_dpp:
+
+**v_cvt_f32_fp8_dpp**
+    See v_cvt_f32_fp8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_fp8_sdwa:
+
+**v_cvt_f32_fp8_sdwa**
+    See v_cvt_f32_fp8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_i32:
+
+**v_cvt_f32_i32**
+    Convert from a signed 32-bit integer input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_i32_dpp:
+
+**v_cvt_f32_i32_dpp**
+    See v_cvt_f32_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_i32_sdwa:
+
+**v_cvt_f32_i32_sdwa**
+    See v_cvt_f32_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_u32:
+
+**v_cvt_f32_u32**
+    Convert from an unsigned 32-bit integer input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_u32_dpp:
+
+**v_cvt_f32_u32_dpp**
+    See v_cvt_f32_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_u32_sdwa:
+
+**v_cvt_f32_u32_sdwa**
+    See v_cvt_f32_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte0:
+
+**v_cvt_f32_ubyte0**
+    Convert an unsigned byte in byte 0 of the input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte0_dpp:
+
+**v_cvt_f32_ubyte0_dpp**
+    See v_cvt_f32_ubyte0.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte0_sdwa:
+
+**v_cvt_f32_ubyte0_sdwa**
+    See v_cvt_f32_ubyte0.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte1:
+
+**v_cvt_f32_ubyte1**
+    Convert an unsigned byte in byte 1 of the input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte1_dpp:
+
+**v_cvt_f32_ubyte1_dpp**
+    See v_cvt_f32_ubyte1.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte1_sdwa:
+
+**v_cvt_f32_ubyte1_sdwa**
+    See v_cvt_f32_ubyte1.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte2:
+
+**v_cvt_f32_ubyte2**
+    Convert an unsigned byte in byte 2 of the input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte2_dpp:
+
+**v_cvt_f32_ubyte2_dpp**
+    See v_cvt_f32_ubyte2.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte2_sdwa:
+
+**v_cvt_f32_ubyte2_sdwa**
+    See v_cvt_f32_ubyte2.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte3:
+
+**v_cvt_f32_ubyte3**
+    Convert an unsigned byte in byte 3 of the input to a single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte3_dpp:
+
+**v_cvt_f32_ubyte3_dpp**
+    See v_cvt_f32_ubyte3.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f32_ubyte3_sdwa:
+
+**v_cvt_f32_ubyte3_sdwa**
+    See v_cvt_f32_ubyte3.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f64_f32:
+
+**v_cvt_f64_f32**
+    Convert from a single-precision float input to a double-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f64_i32:
+
+**v_cvt_f64_i32**
+    Convert from a signed 32-bit integer input to a double-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f64_i32_dpp:
+
+**v_cvt_f64_i32_dpp**
+    See v_cvt_f64_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f64_u32:
+
+**v_cvt_f64_u32**
+    Convert from an unsigned 32-bit integer input to a double-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_f64_u32_dpp:
+
+**v_cvt_f64_u32_dpp**
+    See v_cvt_f64_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_flr_i32_f32:
+
+**v_cvt_flr_i32_f32**
+    Convert from a single-precision float input to a signed 32-bit integer value using round-down semantics (ignore the default rounding mode) and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_flr_i32_f32_dpp:
+
+**v_cvt_flr_i32_f32_dpp**
+    See v_cvt_flr_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_flr_i32_f32_sdwa:
+
+**v_cvt_flr_i32_f32_sdwa**
+    See v_cvt_flr_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i16_f16:
+
+**v_cvt_i16_f16**
+    Convert from a half-precision float input to a signed 16-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i16_f16_dpp:
+
+**v_cvt_i16_f16_dpp**
+    See v_cvt_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i16_f16_sdwa:
+
+**v_cvt_i16_f16_sdwa**
+    See v_cvt_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i32_f32:
+
+**v_cvt_i32_f32**
+    Convert from a single-precision float input to a signed 32-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i32_f32_dpp:
+
+**v_cvt_i32_f32_dpp**
+    See v_cvt_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i32_f32_sdwa:
+
+**v_cvt_i32_f32_sdwa**
+    See v_cvt_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i32_f64:
+
+**v_cvt_i32_f64**
+    Convert from a double-precision float input to a signed 32-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_i32_f64_dpp:
+
+**v_cvt_i32_f64_dpp**
+    See v_cvt_i32_f64.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_i16_f16:
+
+**v_cvt_norm_i16_f16**
+    Convert from a half-precision float input to a signed normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_i16_f16_dpp:
+
+**v_cvt_norm_i16_f16_dpp**
+    See v_cvt_norm_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_i16_f16_sdwa:
+
+**v_cvt_norm_i16_f16_sdwa**
+    See v_cvt_norm_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_u16_f16:
+
+**v_cvt_norm_u16_f16**
+    Convert from a half-precision float input to an unsigned normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_u16_f16_dpp:
+
+**v_cvt_norm_u16_f16_dpp**
+    See v_cvt_norm_u16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_norm_u16_f16_sdwa:
+
+**v_cvt_norm_u16_f16_sdwa**
+    See v_cvt_norm_u16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_off_f32_i4:
+
+**v_cvt_off_f32_i4**
+    Convert from a signed 4-bit integer input to a single-precision float value using an offset table and store the result into a vector register.  Used for interpolation in shader. Lookup table on S0[3:0]::
+
+        S0 binary   	Result
+        1000        	-0.5000f
+        1001        	-0.4375f
+        1010        	-0.3750f
+        1011        	-0.3125f
+        1100        	-0.2500f
+        1101        	-0.1875f
+        1110        	-0.1250f
+        1111        	-0.0625f
+        0000        	+0.0000f
+        0001        	+0.0625f
+        0010        	+0.1250f
+        0011        	+0.1875f
+        0100        	+0.2500f
+        0101        	+0.3125f
+        0110        	+0.3750f
+        0111        	+0.4375f
+
+
+.. _amdgpu_synid_gfx950_op_v_cvt_off_f32_i4_dpp:
+
+**v_cvt_off_f32_i4_dpp**
+    See v_cvt_off_f32_i4.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_off_f32_i4_sdwa:
+
+**v_cvt_off_f32_i4_sdwa**
+    See v_cvt_off_f32_i4.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_bf8:
+
+**v_cvt_pk_f32_bf8**
+    Convert from a packed 2-component BF8 float input to a packed single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_bf8_dpp:
+
+**v_cvt_pk_f32_bf8_dpp**
+    See v_cvt_pk_f32_bf8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_bf8_sdwa:
+
+**v_cvt_pk_f32_bf8_sdwa**
+    See v_cvt_pk_f32_bf8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_fp8:
+
+**v_cvt_pk_f32_fp8**
+    Convert from a packed 2-component FP8 float input to a packed single-precision float value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_fp8_dpp:
+
+**v_cvt_pk_f32_fp8_dpp**
+    See v_cvt_pk_f32_fp8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f32_fp8_sdwa:
+
+**v_cvt_pk_f32_fp8_sdwa**
+    See v_cvt_pk_f32_fp8.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_rpi_i32_f32:
+
+**v_cvt_rpi_i32_f32**
+    Convert from a single-precision float input to a signed 32-bit integer value using round to nearest integer semantics (ignore the default rounding mode) and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_rpi_i32_f32_dpp:
+
+**v_cvt_rpi_i32_f32_dpp**
+    See v_cvt_rpi_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_rpi_i32_f32_sdwa:
+
+**v_cvt_rpi_i32_f32_sdwa**
+    See v_cvt_rpi_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u16_f16:
+
+**v_cvt_u16_f16**
+    Convert from a half-precision float input to an unsigned 16-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u16_f16_dpp:
+
+**v_cvt_u16_f16_dpp**
+    See v_cvt_u16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u16_f16_sdwa:
+
+**v_cvt_u16_f16_sdwa**
+    See v_cvt_u16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u32_f32:
+
+**v_cvt_u32_f32**
+    Convert from a single-precision float input to an unsigned 32-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u32_f32_dpp:
+
+**v_cvt_u32_f32_dpp**
+    See v_cvt_u32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u32_f32_sdwa:
+
+**v_cvt_u32_f32_sdwa**
+    See v_cvt_u32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u32_f64:
+
+**v_cvt_u32_f64**
+    Convert from a double-precision float input to an unsigned 32-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_u32_f64_dpp:
+
+**v_cvt_u32_f64_dpp**
+    See v_cvt_u32_f64.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f16:
+
+**v_exp_f16**
+    Calculate 2 raised to the power of the half-precision float input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f16_dpp:
+
+**v_exp_f16_dpp**
+    See v_exp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f16_sdwa:
+
+**v_exp_f16_sdwa**
+    See v_exp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f32:
+
+**v_exp_f32**
+    Calculate 2 raised to the power of the single-precision float input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f32_dpp:
+
+**v_exp_f32_dpp**
+    See v_exp_f32.
+
+.. _amdgpu_synid_gfx950_op_v_exp_f32_sdwa:
+
+**v_exp_f32_sdwa**
+    See v_exp_f32.
+
+.. _amdgpu_synid_gfx950_op_v_exp_legacy_f32:
+
+**v_exp_legacy_f32**
+    Power with legacy semantics.
+
+.. _amdgpu_synid_gfx950_op_v_exp_legacy_f32_dpp:
+
+**v_exp_legacy_f32_dpp**
+    See v_exp_legacy_f32.
+
+.. _amdgpu_synid_gfx950_op_v_exp_legacy_f32_sdwa:
+
+**v_exp_legacy_f32_sdwa**
+    See v_exp_legacy_f32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_i32:
+
+**v_ffbh_i32**
+    Count the number of leading bits that are the same as the sign bit of a vector input and store the result into a vector register.  Store -1 if all input bits are the same.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_i32_dpp:
+
+**v_ffbh_i32_dpp**
+    See v_ffbh_i32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_i32_sdwa:
+
+**v_ffbh_i32_sdwa**
+    See v_ffbh_i32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_u32:
+
+**v_ffbh_u32**
+    Count the number of leading "0" bits before the first "1" in a vector input and store the result into a vector register.  Store -1 if there are no "1" bits.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_u32_dpp:
+
+**v_ffbh_u32_dpp**
+    See v_ffbh_u32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbh_u32_sdwa:
+
+**v_ffbh_u32_sdwa**
+    See v_ffbh_u32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbl_b32:
+
+**v_ffbl_b32**
+    Count the number of trailing "0" bits before the first "1" in a vector input and store the result into a vector register.  Store -1 if there are no "1" bits in the input.
+
+.. _amdgpu_synid_gfx950_op_v_ffbl_b32_dpp:
+
+**v_ffbl_b32_dpp**
+    See v_ffbl_b32.
+
+.. _amdgpu_synid_gfx950_op_v_ffbl_b32_sdwa:
+
+**v_ffbl_b32_sdwa**
+    See v_ffbl_b32.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f16:
+
+**v_floor_f16**
+    Round the half-precision float input down to previous integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f16_dpp:
+
+**v_floor_f16_dpp**
+    See v_floor_f16.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f16_sdwa:
+
+**v_floor_f16_sdwa**
+    See v_floor_f16.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f32:
+
+**v_floor_f32**
+    Round the single-precision float input down to previous integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f32_dpp:
+
+**v_floor_f32_dpp**
+    See v_floor_f32.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f32_sdwa:
+
+**v_floor_f32_sdwa**
+    See v_floor_f32.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f64:
+
+**v_floor_f64**
+    Round the double-precision float input down to previous integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_floor_f64_dpp:
+
+**v_floor_f64_dpp**
+    See v_floor_f64.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f16:
+
+**v_fract_f16**
+    Compute the fractional portion of a half-precision float input and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f16_dpp:
+
+**v_fract_f16_dpp**
+    See v_fract_f16.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f16_sdwa:
+
+**v_fract_f16_sdwa**
+    See v_fract_f16.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f32:
+
+**v_fract_f32**
+    Compute the fractional portion of a single-precision float input and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f32_dpp:
+
+**v_fract_f32_dpp**
+    See v_fract_f32.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f32_sdwa:
+
+**v_fract_f32_sdwa**
+    See v_fract_f32.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f64:
+
+**v_fract_f64**
+    Compute the fractional portion of a double-precision float input and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fract_f64_dpp:
+
+**v_fract_f64_dpp**
+    See v_fract_f64.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i16_f16:
+
+**v_frexp_exp_i16_f16**
+    Extract the exponent of a half-precision float input and store the result as a signed 16-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i16_f16_dpp:
+
+**v_frexp_exp_i16_f16_dpp**
+    See v_frexp_exp_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i16_f16_sdwa:
+
+**v_frexp_exp_i16_f16_sdwa**
+    See v_frexp_exp_i16_f16.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i32_f32:
+
+**v_frexp_exp_i32_f32**
+    Extract the exponent of a single-precision float input and store the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i32_f32_dpp:
+
+**v_frexp_exp_i32_f32_dpp**
+    See v_frexp_exp_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i32_f32_sdwa:
+
+**v_frexp_exp_i32_f32_sdwa**
+    See v_frexp_exp_i32_f32.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i32_f64:
+
+**v_frexp_exp_i32_f64**
+    Extract the exponent of a double-precision float input and store the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_exp_i32_f64_dpp:
+
+**v_frexp_exp_i32_f64_dpp**
+    See v_frexp_exp_i32_f64.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f16:
+
+**v_frexp_mant_f16**
+    Extract the binary significand, or mantissa, of a half-precision float input and store the result as a half-precision float into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f16_dpp:
+
+**v_frexp_mant_f16_dpp**
+    See v_frexp_mant_f16.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f16_sdwa:
+
+**v_frexp_mant_f16_sdwa**
+    See v_frexp_mant_f16.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f32:
+
+**v_frexp_mant_f32**
+    Extract the binary significand, or mantissa, of a single-precision float input and store the result as a single-precision float into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f32_dpp:
+
+**v_frexp_mant_f32_dpp**
+    See v_frexp_mant_f32.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f32_sdwa:
+
+**v_frexp_mant_f32_sdwa**
+    See v_frexp_mant_f32.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f64:
+
+**v_frexp_mant_f64**
+    Extract the binary significand, or mantissa, of a double-precision float input and store the result as a double-precision float into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_frexp_mant_f64_dpp:
+
+**v_frexp_mant_f64_dpp**
+    See v_frexp_mant_f64.
+
+.. _amdgpu_synid_gfx950_op_v_log_f16:
+
+**v_log_f16**
+    Calculate the base 2 logarithm of the half-precision float input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_log_f16_dpp:
+
+**v_log_f16_dpp**
+    See v_log_f16.
+
+.. _amdgpu_synid_gfx950_op_v_log_f16_sdwa:
+
+**v_log_f16_sdwa**
+    See v_log_f16.
+
+.. _amdgpu_synid_gfx950_op_v_log_f32:
+
+**v_log_f32**
+    Calculate the base 2 logarithm of the single-precision float input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_log_f32_dpp:
+
+**v_log_f32_dpp**
+    See v_log_f32.
+
+.. _amdgpu_synid_gfx950_op_v_log_f32_sdwa:
+
+**v_log_f32_sdwa**
+    See v_log_f32.
+
+.. _amdgpu_synid_gfx950_op_v_log_legacy_f32:
+
+**v_log_legacy_f32**
+    Base 2 logarithm with legacy semantics.
+
+.. _amdgpu_synid_gfx950_op_v_log_legacy_f32_dpp:
+
+**v_log_legacy_f32_dpp**
+    See v_log_legacy_f32.
+
+.. _amdgpu_synid_gfx950_op_v_log_legacy_f32_sdwa:
+
+**v_log_legacy_f32_sdwa**
+    See v_log_legacy_f32.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b32:
+
+**v_mov_b32**
+    Move 32-bit data from a vector input into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b32_dpp:
+
+**v_mov_b32_dpp**
+    See v_mov_b32.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b32_sdwa:
+
+**v_mov_b32_sdwa**
+    See v_mov_b32.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b64:
+
+**v_mov_b64**
+    Move data from a 64-bit vector input into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b64_dpp:
+
+**v_mov_b64_dpp**
+    See v_mov_b64.
+
+.. _amdgpu_synid_gfx950_op_v_mov_b64_sdwa:
+
+**v_mov_b64_sdwa**
+    See v_mov_b64.
+
+.. _amdgpu_synid_gfx950_op_v_nop:
+
+**v_nop**
+    Do nothing.
+
+.. _amdgpu_synid_gfx950_op_v_nop_dpp:
+
+**v_nop_dpp**
+    See v_nop.
+
+.. _amdgpu_synid_gfx950_op_v_nop_sdwa:
+
+**v_nop_sdwa**
+    See v_nop.
+
+.. _amdgpu_synid_gfx950_op_v_not_b32:
+
+**v_not_b32**
+    Calculate bitwise negation on a vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_not_b32_dpp:
+
+**v_not_b32_dpp**
+    See v_not_b32.
+
+.. _amdgpu_synid_gfx950_op_v_not_b32_sdwa:
+
+**v_not_b32_sdwa**
+    See v_not_b32.
+
+.. _amdgpu_synid_gfx950_op_v_permlane16_swap_b32:
+
+**v_permlane16_swap_b32**
+    Swap data between two vector registers.  Odd rows of the first operand are swapped with even rows of the second operand (one row is 16 lanes).
+
+.. _amdgpu_synid_gfx950_op_v_permlane32_swap_b32:
+
+**v_permlane32_swap_b32**
+    Swap data between two vector registers.  Rows 2 and 3 of the first operand are swapped with rows 0 and 1 of the second operand (one row is 16 lanes).
+
+.. _amdgpu_synid_gfx950_op_v_prng_b32:
+
+**v_prng_b32**
+    Generate a pseudorandom number using an LFSR (linear feedback shift register) seeded with the vector input, then store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_prng_b32_dpp:
+
+**v_prng_b32_dpp**
+    See v_prng_b32.
+
+.. _amdgpu_synid_gfx950_op_v_prng_b32_sdwa:
+
+**v_prng_b32_sdwa**
+    See v_prng_b32.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f16:
+
+**v_rcp_f16**
+    Calculate the reciprocal of the half-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f16_dpp:
+
+**v_rcp_f16_dpp**
+    See v_rcp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f16_sdwa:
+
+**v_rcp_f16_sdwa**
+    See v_rcp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f32:
+
+**v_rcp_f32**
+    Calculate the reciprocal of the single-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f32_dpp:
+
+**v_rcp_f32_dpp**
+    See v_rcp_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f32_sdwa:
+
+**v_rcp_f32_sdwa**
+    See v_rcp_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_f64:
+
+**v_rcp_f64**
+    Calculate the reciprocal of the double-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_iflag_f32:
+
+**v_rcp_iflag_f32**
+    Calculate the reciprocal of the vector float input in a manner suitable for integer division and store the result into a vector register. This opcode is intended for use as part of an integer division macro.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_iflag_f32_dpp:
+
+**v_rcp_iflag_f32_dpp**
+    See v_rcp_iflag_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rcp_iflag_f32_sdwa:
+
+**v_rcp_iflag_f32_sdwa**
+    See v_rcp_iflag_f32.
+
+.. _amdgpu_synid_gfx950_op_v_readfirstlane_b32:
+
+**v_readfirstlane_b32**
+    Read the scalar value in the lowest active lane of the input vector register and store it into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f16:
+
+**v_rndne_f16**
+    Round the half-precision float input to the nearest even integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f16_dpp:
+
+**v_rndne_f16_dpp**
+    See v_rndne_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f16_sdwa:
+
+**v_rndne_f16_sdwa**
+    See v_rndne_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f32:
+
+**v_rndne_f32**
+    Round the single-precision float input to the nearest even integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f32_dpp:
+
+**v_rndne_f32_dpp**
+    See v_rndne_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f32_sdwa:
+
+**v_rndne_f32_sdwa**
+    See v_rndne_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rndne_f64:
+
+**v_rndne_f64**
+    Round the double-precision float input to the nearest even integer and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f16:
+
+**v_rsq_f16**
+    Calculate the reciprocal of the square root of the half-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f16_dpp:
+
+**v_rsq_f16_dpp**
+    See v_rsq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f16_sdwa:
+
+**v_rsq_f16_sdwa**
+    See v_rsq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f32:
+
+**v_rsq_f32**
+    Calculate the reciprocal of the square root of the single-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f32_dpp:
+
+**v_rsq_f32_dpp**
+    See v_rsq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f32_sdwa:
+
+**v_rsq_f32_sdwa**
+    See v_rsq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_rsq_f64:
+
+**v_rsq_f64**
+    Calculate the reciprocal of the square root of the double-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sat_pk_u8_i16:
+
+**v_sat_pk_u8_i16**
+    Given 2 signed 16-bit integer inputs, saturate each input over an unsigned 8-bit integer range, pack the resulting values into a packed 16-bit value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sat_pk_u8_i16_dpp:
+
+**v_sat_pk_u8_i16_dpp**
+    See v_sat_pk_u8_i16.
+
+.. _amdgpu_synid_gfx950_op_v_sat_pk_u8_i16_sdwa:
+
+**v_sat_pk_u8_i16_sdwa**
+    See v_sat_pk_u8_i16.
+
+.. _amdgpu_synid_gfx950_op_v_screen_partition_4se_b32:
+
+**v_screen_partition_4se_b32**
+    4SE version of LUT instruction for screen partitioning/filtering.  This opcode is intended to help accelerate screen partitioning in the 4SE case only.  2SE and 1SE cases use normal ALU instructions.This opcode returns a 4-bit bitmask indicating which SE backends are covered by a rectangle from (x_min, y_min) to (x_max, y_max).  With 32-pixel tiles the SE for (x, y) is given by @code { x[5] ^ y[6], y[5] ^ x[6] } @text. This formula can be used to determine which SEs are covered by a larger rectangle.The primitive shader must perform the following operation before the opcode is called.1.  Compute the bounding box of the primitive (x_min, y_min) (upper left) and (x_max, y_max) (lower right), in pixels.2.  Check for any extents that do not need to use the opcode --- if @code ((x_max/32 - x_min/32 >= 3) @text OR @code ((y_max/32 - y_min/32 >= 3) @text (tile size of 32) then all backends are covered.3.  Call the opcode with this 8 bit select: @code { x_min[6:5], y_min[6:5], x_max[6:5], y_max[6:5] } @text.4. The opcode returns a 4 bit mask indicating which backends are covered, where bit 0 indicates SE0 is covered and bit 3 indicates SE3 is covered.@code TABLE:
+ 	0x1, 0x3, 0x7, 0xf, 0x5, 0xf, 0xf, 0xf, 0x7, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf,
+ 	0xf, 0x2, 0x6, 0xe, 0xf, 0xa, 0xf, 0xf, 0xf, 0xb, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf,
+ 	0xd, 0xf, 0x4, 0xc, 0xf, 0xf, 0x5, 0xf, 0xf, 0xf, 0xd, 0xf, 0xf, 0xf, 0xf, 0xf,
+ 	0x9, 0xb, 0xf, 0x8, 0xf, 0xf, 0xf, 0xa, 0xf, 0xf, 0xf, 0xe, 0xf, 0xf, 0xf, 0xf,
+ 	0xf, 0xf, 0xf, 0xf, 0x4, 0xc, 0xd, 0xf, 0x6, 0xf, 0xf, 0xf, 0xe, 0xf, 0xf, 0xf,
+ 	0xf, 0xf, 0xf, 0xf, 0xf, 0x8, 0x9, 0xb, 0xf, 0x9, 0x9, 0xf, 0xf, 0xd, 0xf, 0xf,
+ 	0xf, 0xf, 0xf, 0xf, 0x7, 0xf, 0x1, 0x3, 0xf, 0xf, 0x9, 0xf, 0xf, 0xf, 0xb, 0xf,
+ 	0xf, 0xf, 0xf, 0xf, 0x6, 0xe, 0xf, 0x2, 0x6, 0xf, 0xf, 0x6, 0xf, 0xf, 0xf, 0x7,
+ 	0xb, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0x2, 0x3, 0xb, 0xf, 0xa, 0xf, 0xf, 0xf,
+ 	0xf, 0x7, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0x1, 0x9, 0xd, 0xf, 0x5, 0xf, 0xf,
+ 	0xf, 0xf, 0xe, 0xf, 0xf, 0xf, 0xf, 0xf, 0xe, 0xf, 0x8, 0xc, 0xf, 0xf, 0xa, 0xf,
+ 	0xf, 0xf, 0xf, 0xd, 0xf, 0xf, 0xf, 0xf, 0x6, 0x7, 0xf, 0x4, 0xf, 0xf, 0xf, 0x5,
+ 	0x9, 0xf, 0xf, 0xf, 0xd, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0x8, 0xc, 0xe, 0xf,
+ 	0xf, 0x6, 0x6, 0xf, 0xf, 0xe, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0x4, 0x6, 0x7,
+ 	0xf, 0xf, 0x6, 0xf, 0xf, 0xf, 0x7, 0xf, 0xf, 0xf, 0xf, 0xf, 0xb, 0xf, 0x2, 0x3,
+ 	0x9, 0xf, 0xf, 0x9, 0xf, 0xf, 0xf, 0xb, 0xf, 0xf, 0xf, 0xf, 0x9, 0xd, 0xf, 0x1 @text
+
+.. _amdgpu_synid_gfx950_op_v_screen_partition_4se_b32_dpp:
+
+**v_screen_partition_4se_b32_dpp**
+    See v_screen_partition_4se_b32.
+
+.. _amdgpu_synid_gfx950_op_v_screen_partition_4se_b32_sdwa:
+
+**v_screen_partition_4se_b32_sdwa**
+    See v_screen_partition_4se_b32.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f16:
+
+**v_sin_f16**
+    Calculate the trigonometric sine of a half-precision float value using IEEE rules and store the result into a vector register.  The operand is calculated by scaling the vector input by 2 PI.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f16_dpp:
+
+**v_sin_f16_dpp**
+    See v_sin_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f16_sdwa:
+
+**v_sin_f16_sdwa**
+    See v_sin_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f32:
+
+**v_sin_f32**
+    Calculate the trigonometric sine of a single-precision float value using IEEE rules and store the result into a vector register.  The operand is calculated by scaling the vector input by 2 PI.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f32_dpp:
+
+**v_sin_f32_dpp**
+    See v_sin_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sin_f32_sdwa:
+
+**v_sin_f32_sdwa**
+    See v_sin_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f16:
+
+**v_sqrt_f16**
+    Calculate the square root of the half-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f16_dpp:
+
+**v_sqrt_f16_dpp**
+    See v_sqrt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f16_sdwa:
+
+**v_sqrt_f16_sdwa**
+    See v_sqrt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f32:
+
+**v_sqrt_f32**
+    Calculate the square root of the single-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f32_dpp:
+
+**v_sqrt_f32_dpp**
+    See v_sqrt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f32_sdwa:
+
+**v_sqrt_f32_sdwa**
+    See v_sqrt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sqrt_f64:
+
+**v_sqrt_f64**
+    Calculate the square root of the double-precision float input using IEEE rules and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_swap_b32:
+
+**v_swap_b32**
+    Swap the values in two vector registers.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f16:
+
+**v_trunc_f16**
+    Compute the integer part of a half-precision float input using round toward zero semantics and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f16_dpp:
+
+**v_trunc_f16_dpp**
+    See v_trunc_f16.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f16_sdwa:
+
+**v_trunc_f16_sdwa**
+    See v_trunc_f16.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f32:
+
+**v_trunc_f32**
+    Compute the integer part of a single-precision float input using round toward zero semantics and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f32_dpp:
+
+**v_trunc_f32_dpp**
+    See v_trunc_f32.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f32_sdwa:
+
+**v_trunc_f32_sdwa**
+    See v_trunc_f32.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f64:
+
+**v_trunc_f64**
+    Compute the integer part of a double-precision float input using round toward zero semantics and store the result in floating point format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_trunc_f64_dpp:
+
+**v_trunc_f64_dpp**
+    See v_trunc_f64.
+
+VOP2
+----
+
+.. _amdgpu_synid_gfx950_op_v_add_co_u32:
+
+**v_add_co_u32**
+    Add two unsigned 32-bit integer inputs, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_add_co_u32_dpp:
+
+**v_add_co_u32_dpp**
+    See v_add_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_add_co_u32_sdwa:
+
+**v_add_co_u32_sdwa**
+    See v_add_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_add_f16:
+
+**v_add_f16**
+    Add two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_add_f16_dpp:
+
+**v_add_f16_dpp**
+    See v_add_f16.
+
+.. _amdgpu_synid_gfx950_op_v_add_f16_sdwa:
+
+**v_add_f16_sdwa**
+    See v_add_f16.
+
+.. _amdgpu_synid_gfx950_op_v_add_f32:
+
+**v_add_f32**
+    Add two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_add_f32_dpp:
+
+**v_add_f32_dpp**
+    See v_add_f32.
+
+.. _amdgpu_synid_gfx950_op_v_add_f32_sdwa:
+
+**v_add_f32_sdwa**
+    See v_add_f32.
+
+.. _amdgpu_synid_gfx950_op_v_add_u16:
+
+**v_add_u16**
+    Add two unsigned 16-bit integer inputs and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_add_u16_dpp:
+
+**v_add_u16_dpp**
+    See v_add_u16.
+
+.. _amdgpu_synid_gfx950_op_v_add_u16_sdwa:
+
+**v_add_u16_sdwa**
+    See v_add_u16.
+
+.. _amdgpu_synid_gfx950_op_v_add_u32:
+
+**v_add_u32**
+    Add two unsigned 32-bit integer inputs and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_add_u32_dpp:
+
+**v_add_u32_dpp**
+    See v_add_u32.
+
+.. _amdgpu_synid_gfx950_op_v_add_u32_sdwa:
+
+**v_add_u32_sdwa**
+    See v_add_u32.
+
+.. _amdgpu_synid_gfx950_op_v_addc_co_u32:
+
+**v_addc_co_u32**
+    Add two unsigned 32-bit integer inputs and a bit from a carry-in mask, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_addc_co_u32_dpp:
+
+**v_addc_co_u32_dpp**
+    See v_addc_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_addc_co_u32_sdwa:
+
+**v_addc_co_u32_sdwa**
+    See v_addc_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_and_b32:
+
+**v_and_b32**
+    Calculate bitwise AND on two vector inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_and_b32_dpp:
+
+**v_and_b32_dpp**
+    See v_and_b32.
+
+.. _amdgpu_synid_gfx950_op_v_and_b32_sdwa:
+
+**v_and_b32_sdwa**
+    See v_and_b32.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i16:
+
+**v_ashrrev_i16**
+    Given a shift count in the <i>first</i> vector input, calculate the arithmetic shift right (preserving sign bit) of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i16_dpp:
+
+**v_ashrrev_i16_dpp**
+    See v_ashrrev_i16.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i16_sdwa:
+
+**v_ashrrev_i16_sdwa**
+    See v_ashrrev_i16.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i32:
+
+**v_ashrrev_i32**
+    Given a shift count in the <i>first</i> vector input, calculate the arithmetic shift right (preserving sign bit) of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i32_dpp:
+
+**v_ashrrev_i32_dpp**
+    See v_ashrrev_i32.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i32_sdwa:
+
+**v_ashrrev_i32_sdwa**
+    See v_ashrrev_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cndmask_b32:
+
+**v_cndmask_b32**
+    Copy data from one of two inputs based on the per-lane condition code and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cndmask_b32_dpp:
+
+**v_cndmask_b32_dpp**
+    See v_cndmask_b32.
+
+.. _amdgpu_synid_gfx950_op_v_cndmask_b32_sdwa:
+
+**v_cndmask_b32_sdwa**
+    See v_cndmask_b32.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_f32_bf16:
+
+**v_dot2c_f32_bf16**
+    Compute the dot product of two packed 2-D BF16 float inputs in the single-precision float domain and accumulate with the single-precision float value in the destination register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_f32_bf16_dpp:
+
+**v_dot2c_f32_bf16_dpp**
+    See v_dot2c_f32_bf16.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_f32_f16:
+
+**v_dot2c_f32_f16**
+    Compute the dot product of two packed 2-D half-precision float inputs in the single-precision float domain and accumulate with the single-precision float value in the destination register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_f32_f16_dpp:
+
+**v_dot2c_f32_f16_dpp**
+    See v_dot2c_f32_f16.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_i32_i16:
+
+**v_dot2c_i32_i16**
+    Compute the dot product of two packed 2-D signed 16-bit integer inputs in the signed 32-bit integer domain and accumulate with the signed 32-bit integer value in the destination register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2c_i32_i16_dpp:
+
+**v_dot2c_i32_i16_dpp**
+    See v_dot2c_i32_i16.
+
+.. _amdgpu_synid_gfx950_op_v_dot4c_i32_i8:
+
+**v_dot4c_i32_i8**
+    Compute the dot product of two packed 4-D signed 8-bit integer inputs in the signed 32-bit integer domain and accumulate with the signed 32-bit integer value in the destination register.
+
+.. _amdgpu_synid_gfx950_op_v_dot4c_i32_i8_dpp:
+
+**v_dot4c_i32_i8_dpp**
+    See v_dot4c_i32_i8.
+
+.. _amdgpu_synid_gfx950_op_v_dot8c_i32_i4:
+
+**v_dot8c_i32_i4**
+    Compute the dot product of two packed 8-D signed 4-bit integer inputs in the signed 32-bit integer domain and accumulate with the signed 32-bit integer value in the destination register.
+
+.. _amdgpu_synid_gfx950_op_v_dot8c_i32_i4_dpp:
+
+**v_dot8c_i32_i4_dpp**
+    See v_dot8c_i32_i4.
+
+.. _amdgpu_synid_gfx950_op_v_fmaak_f32:
+
+**v_fmaak_f32**
+    Multiply two single-precision float inputs and add a literal constant using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fmac_f32:
+
+**v_fmac_f32**
+    Multiply two single-precision float inputs and accumulate the result into the destination register using fused multiply add.
+
+.. _amdgpu_synid_gfx950_op_v_fmac_f32_dpp:
+
+**v_fmac_f32_dpp**
+    See v_fmac_f32.
+
+.. _amdgpu_synid_gfx950_op_v_fmac_f64:
+
+**v_fmac_f64**
+    Multiply two floating point inputs and accumulate the result into the destination register using fused multiply add.
+
+.. _amdgpu_synid_gfx950_op_v_fmac_f64_dpp:
+
+**v_fmac_f64_dpp**
+    See v_fmac_f64.
+
+.. _amdgpu_synid_gfx950_op_v_fmamk_f32:
+
+**v_fmamk_f32**
+    Multiply a single-precision float input with a literal constant and add a second single-precision float input using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ldexp_f16:
+
+**v_ldexp_f16**
+    Multiply the first input, a floating point value, by an integral power of 2 specified in the second input, a signed integer value, and store the floating point result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ldexp_f16_dpp:
+
+**v_ldexp_f16_dpp**
+    See v_ldexp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_ldexp_f16_sdwa:
+
+**v_ldexp_f16_sdwa**
+    See v_ldexp_f16.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b16:
+
+**v_lshlrev_b16**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift left of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b16_dpp:
+
+**v_lshlrev_b16_dpp**
+    See v_lshlrev_b16.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b16_sdwa:
+
+**v_lshlrev_b16_sdwa**
+    See v_lshlrev_b16.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b32:
+
+**v_lshlrev_b32**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift left of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b32_dpp:
+
+**v_lshlrev_b32_dpp**
+    See v_lshlrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b32_sdwa:
+
+**v_lshlrev_b32_sdwa**
+    See v_lshlrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b16:
+
+**v_lshrrev_b16**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift right of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b16_dpp:
+
+**v_lshrrev_b16_dpp**
+    See v_lshrrev_b16.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b16_sdwa:
+
+**v_lshrrev_b16_sdwa**
+    See v_lshrrev_b16.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b32:
+
+**v_lshrrev_b32**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift right of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b32_dpp:
+
+**v_lshrrev_b32_dpp**
+    See v_lshrrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b32_sdwa:
+
+**v_lshrrev_b32_sdwa**
+    See v_lshrrev_b32.
+
+.. _amdgpu_synid_gfx950_op_v_mac_f16:
+
+**v_mac_f16**
+    Multiply two floating point inputs and accumulate the result into the destination register. Implements IEEE rules and non-standard rule for OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_mac_f16_dpp:
+
+**v_mac_f16_dpp**
+    See v_mac_f16.
+
+.. _amdgpu_synid_gfx950_op_v_madak_f16:
+
+**v_madak_f16**
+    Multiply two floating point inputs and add a literal constant, and store the result into a vector register. Implements IEEE rules.
+
+.. _amdgpu_synid_gfx950_op_v_madmk_f16:
+
+**v_madmk_f16**
+    Multiply a floating point input with a literal constant and add a second floating point input, and store the result into a vector register. Implements IEEE rules.
+
+.. _amdgpu_synid_gfx950_op_v_max_f16:
+
+**v_max_f16**
+    Select the maximum of two half-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_f16_dpp:
+
+**v_max_f16_dpp**
+    See v_max_f16.
+
+.. _amdgpu_synid_gfx950_op_v_max_f16_sdwa:
+
+**v_max_f16_sdwa**
+    See v_max_f16.
+
+.. _amdgpu_synid_gfx950_op_v_max_f32:
+
+**v_max_f32**
+    Select the maximum of two single-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_f32_dpp:
+
+**v_max_f32_dpp**
+    See v_max_f32.
+
+.. _amdgpu_synid_gfx950_op_v_max_f32_sdwa:
+
+**v_max_f32_sdwa**
+    See v_max_f32.
+
+.. _amdgpu_synid_gfx950_op_v_max_i16:
+
+**v_max_i16**
+    Select the maximum of two signed 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_i16_dpp:
+
+**v_max_i16_dpp**
+    See v_max_i16.
+
+.. _amdgpu_synid_gfx950_op_v_max_i16_sdwa:
+
+**v_max_i16_sdwa**
+    See v_max_i16.
+
+.. _amdgpu_synid_gfx950_op_v_max_i32:
+
+**v_max_i32**
+    Select the maximum of two signed 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_i32_dpp:
+
+**v_max_i32_dpp**
+    See v_max_i32.
+
+.. _amdgpu_synid_gfx950_op_v_max_i32_sdwa:
+
+**v_max_i32_sdwa**
+    See v_max_i32.
+
+.. _amdgpu_synid_gfx950_op_v_max_u16:
+
+**v_max_u16**
+    Select the maximum of two unsigned 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_u16_dpp:
+
+**v_max_u16_dpp**
+    See v_max_u16.
+
+.. _amdgpu_synid_gfx950_op_v_max_u16_sdwa:
+
+**v_max_u16_sdwa**
+    See v_max_u16.
+
+.. _amdgpu_synid_gfx950_op_v_max_u32:
+
+**v_max_u32**
+    Select the maximum of two unsigned 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_u32_dpp:
+
+**v_max_u32_dpp**
+    See v_max_u32.
+
+.. _amdgpu_synid_gfx950_op_v_max_u32_sdwa:
+
+**v_max_u32_sdwa**
+    See v_max_u32.
+
+.. _amdgpu_synid_gfx950_op_v_min_f16:
+
+**v_min_f16**
+    Select the minimum of two half-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_f16_dpp:
+
+**v_min_f16_dpp**
+    See v_min_f16.
+
+.. _amdgpu_synid_gfx950_op_v_min_f16_sdwa:
+
+**v_min_f16_sdwa**
+    See v_min_f16.
+
+.. _amdgpu_synid_gfx950_op_v_min_f32:
+
+**v_min_f32**
+    Select the minimum of two single-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_f32_dpp:
+
+**v_min_f32_dpp**
+    See v_min_f32.
+
+.. _amdgpu_synid_gfx950_op_v_min_f32_sdwa:
+
+**v_min_f32_sdwa**
+    See v_min_f32.
+
+.. _amdgpu_synid_gfx950_op_v_min_i16:
+
+**v_min_i16**
+    Select the minimum of two signed 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_i16_dpp:
+
+**v_min_i16_dpp**
+    See v_min_i16.
+
+.. _amdgpu_synid_gfx950_op_v_min_i16_sdwa:
+
+**v_min_i16_sdwa**
+    See v_min_i16.
+
+.. _amdgpu_synid_gfx950_op_v_min_i32:
+
+**v_min_i32**
+    Select the minimum of two signed 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_i32_dpp:
+
+**v_min_i32_dpp**
+    See v_min_i32.
+
+.. _amdgpu_synid_gfx950_op_v_min_i32_sdwa:
+
+**v_min_i32_sdwa**
+    See v_min_i32.
+
+.. _amdgpu_synid_gfx950_op_v_min_u16:
+
+**v_min_u16**
+    Select the minimum of two unsigned 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_u16_dpp:
+
+**v_min_u16_dpp**
+    See v_min_u16.
+
+.. _amdgpu_synid_gfx950_op_v_min_u16_sdwa:
+
+**v_min_u16_sdwa**
+    See v_min_u16.
+
+.. _amdgpu_synid_gfx950_op_v_min_u32:
+
+**v_min_u32**
+    Select the minimum of two unsigned 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_u32_dpp:
+
+**v_min_u32_dpp**
+    See v_min_u32.
+
+.. _amdgpu_synid_gfx950_op_v_min_u32_sdwa:
+
+**v_min_u32_sdwa**
+    See v_min_u32.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f16:
+
+**v_mul_f16**
+    Multiply two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f16_dpp:
+
+**v_mul_f16_dpp**
+    See v_mul_f16.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f16_sdwa:
+
+**v_mul_f16_sdwa**
+    See v_mul_f16.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f32:
+
+**v_mul_f32**
+    Multiply two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f32_dpp:
+
+**v_mul_f32_dpp**
+    See v_mul_f32.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f32_sdwa:
+
+**v_mul_f32_sdwa**
+    See v_mul_f32.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_i32_i24:
+
+**v_mul_hi_i32_i24**
+    Multiply two signed 24-bit integer inputs and store the high 32 bits of the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_i32_i24_dpp:
+
+**v_mul_hi_i32_i24_dpp**
+    See v_mul_hi_i32_i24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_i32_i24_sdwa:
+
+**v_mul_hi_i32_i24_sdwa**
+    See v_mul_hi_i32_i24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_u32_u24:
+
+**v_mul_hi_u32_u24**
+    Multiply two unsigned 24-bit integer inputs and store the high 32 bits of the result as an unsigned 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_u32_u24_dpp:
+
+**v_mul_hi_u32_u24_dpp**
+    See v_mul_hi_u32_u24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_u32_u24_sdwa:
+
+**v_mul_hi_u32_u24_sdwa**
+    See v_mul_hi_u32_u24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_i32_i24:
+
+**v_mul_i32_i24**
+    Multiply two signed 24-bit integer  inputs and store the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_i32_i24_dpp:
+
+**v_mul_i32_i24_dpp**
+    See v_mul_i32_i24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_i32_i24_sdwa:
+
+**v_mul_i32_i24_sdwa**
+    See v_mul_i32_i24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_lo_u16:
+
+**v_mul_lo_u16**
+    Multiply two unsigned 16-bit integer inputs and store the low bits of the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_lo_u16_dpp:
+
+**v_mul_lo_u16_dpp**
+    See v_mul_lo_u16.
+
+.. _amdgpu_synid_gfx950_op_v_mul_lo_u16_sdwa:
+
+**v_mul_lo_u16_sdwa**
+    See v_mul_lo_u16.
+
+.. _amdgpu_synid_gfx950_op_v_mul_u32_u24:
+
+**v_mul_u32_u24**
+    Multiply two unsigned 24-bit integer  inputs and store the result as an unsigned 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_u32_u24_dpp:
+
+**v_mul_u32_u24_dpp**
+    See v_mul_u32_u24.
+
+.. _amdgpu_synid_gfx950_op_v_mul_u32_u24_sdwa:
+
+**v_mul_u32_u24_sdwa**
+    See v_mul_u32_u24.
+
+.. _amdgpu_synid_gfx950_op_v_or_b32:
+
+**v_or_b32**
+    Calculate bitwise OR on two vector inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_or_b32_dpp:
+
+**v_or_b32_dpp**
+    See v_or_b32.
+
+.. _amdgpu_synid_gfx950_op_v_or_b32_sdwa:
+
+**v_or_b32_sdwa**
+    See v_or_b32.
+
+.. _amdgpu_synid_gfx950_op_v_pk_fmac_f16:
+
+**v_pk_fmac_f16**
+    Multiply two packed half-precision float inputs component-wise and accumulate the result into the destination register using fused multiply add.
+
+.. _amdgpu_synid_gfx950_op_v_pk_fmac_f16_dpp:
+
+**v_pk_fmac_f16_dpp**
+    See v_pk_fmac_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sub_co_u32:
+
+**v_sub_co_u32**
+    Subtract the second unsigned 32-bit integer input from the first input, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_sub_co_u32_dpp:
+
+**v_sub_co_u32_dpp**
+    See v_sub_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_sub_co_u32_sdwa:
+
+**v_sub_co_u32_sdwa**
+    See v_sub_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f16:
+
+**v_sub_f16**
+    Subtract the second floating point input from the first input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f16_dpp:
+
+**v_sub_f16_dpp**
+    See v_sub_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f16_sdwa:
+
+**v_sub_f16_sdwa**
+    See v_sub_f16.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f32:
+
+**v_sub_f32**
+    Subtract the second floating point input from the first input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f32_dpp:
+
+**v_sub_f32_dpp**
+    See v_sub_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sub_f32_sdwa:
+
+**v_sub_f32_sdwa**
+    See v_sub_f32.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u16:
+
+**v_sub_u16**
+    Subtract the second unsigned 16-bit integer input from the first input and store the result into a vector register. No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u16_dpp:
+
+**v_sub_u16_dpp**
+    See v_sub_u16.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u16_sdwa:
+
+**v_sub_u16_sdwa**
+    See v_sub_u16.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u32:
+
+**v_sub_u32**
+    Subtract the second unsigned 32-bit integer input from the first input and store the result into a vector register. No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u32_dpp:
+
+**v_sub_u32_dpp**
+    See v_sub_u32.
+
+.. _amdgpu_synid_gfx950_op_v_sub_u32_sdwa:
+
+**v_sub_u32_sdwa**
+    See v_sub_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subb_co_u32:
+
+**v_subb_co_u32**
+    Subtract the second unsigned 32-bit integer input from the first input, subtract a bit from the carry-in mask, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_subb_co_u32_dpp:
+
+**v_subb_co_u32_dpp**
+    See v_subb_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subb_co_u32_sdwa:
+
+**v_subb_co_u32_sdwa**
+    See v_subb_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subbrev_co_u32:
+
+**v_subbrev_co_u32**
+    Subtract the <i>first</i> unsigned 32-bit integer input from the <i>second</i> input, subtract a bit from the carry-in mask, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_subbrev_co_u32_dpp:
+
+**v_subbrev_co_u32_dpp**
+    See v_subbrev_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subbrev_co_u32_sdwa:
+
+**v_subbrev_co_u32_sdwa**
+    See v_subbrev_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_co_u32:
+
+**v_subrev_co_u32**
+    Subtract the <i>first</i> unsigned 32-bit integer input from the <i>second</i> input, store the result into a vector register and store the carry-out mask into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_co_u32_dpp:
+
+**v_subrev_co_u32_dpp**
+    See v_subrev_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_co_u32_sdwa:
+
+**v_subrev_co_u32_sdwa**
+    See v_subrev_co_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f16:
+
+**v_subrev_f16**
+    Subtract the <i>first</i> floating point input from the <i>second</i> input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f16_dpp:
+
+**v_subrev_f16_dpp**
+    See v_subrev_f16.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f16_sdwa:
+
+**v_subrev_f16_sdwa**
+    See v_subrev_f16.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f32:
+
+**v_subrev_f32**
+    Subtract the <i>first</i> floating point input from the <i>second</i> input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f32_dpp:
+
+**v_subrev_f32_dpp**
+    See v_subrev_f32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_f32_sdwa:
+
+**v_subrev_f32_sdwa**
+    See v_subrev_f32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u16:
+
+**v_subrev_u16**
+    Subtract the <i>first</i> unsigned 16-bit integer input from the <i>second</i> input and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u16_dpp:
+
+**v_subrev_u16_dpp**
+    See v_subrev_u16.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u16_sdwa:
+
+**v_subrev_u16_sdwa**
+    See v_subrev_u16.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u32:
+
+**v_subrev_u32**
+    Subtract the <i>first</i> unsigned 32-bit integer input from the <i>second</i> input and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u32_dpp:
+
+**v_subrev_u32_dpp**
+    See v_subrev_u32.
+
+.. _amdgpu_synid_gfx950_op_v_subrev_u32_sdwa:
+
+**v_subrev_u32_sdwa**
+    See v_subrev_u32.
+
+.. _amdgpu_synid_gfx950_op_v_xnor_b32:
+
+**v_xnor_b32**
+    Calculate bitwise XNOR on two vector inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_xnor_b32_dpp:
+
+**v_xnor_b32_dpp**
+    See v_xnor_b32.
+
+.. _amdgpu_synid_gfx950_op_v_xnor_b32_sdwa:
+
+**v_xnor_b32_sdwa**
+    See v_xnor_b32.
+
+.. _amdgpu_synid_gfx950_op_v_xor_b32:
+
+**v_xor_b32**
+    Calculate bitwise XOR on two vector inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_xor_b32_dpp:
+
+**v_xor_b32_dpp**
+    See v_xor_b32.
+
+.. _amdgpu_synid_gfx950_op_v_xor_b32_sdwa:
+
+**v_xor_b32_sdwa**
+    See v_xor_b32.
+
+VOP3
+----
+
+.. _amdgpu_synid_gfx950_op_v_add3_u32:
+
+**v_add3_u32**
+    Add three unsigned inputs and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_add_f64:
+
+**v_add_f64**
+    Add two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_add_i16:
+
+**v_add_i16**
+    Add two signed 16-bit integer inputs and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_add_i32:
+
+**v_add_i32**
+    Add two signed 32-bit integer inputs and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_add_lshl_u32:
+
+**v_add_lshl_u32**
+    Add the first two integer inputs, then given a shift count in the third input, calculate the logical shift left of the intermediate result, then store the final result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_alignbit_b32:
+
+**v_alignbit_b32**
+    Align a 64-bit value encoded in the first two inputs to a bit position specified in the third input, then store the result into a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_v_alignbyte_b32:
+
+**v_alignbyte_b32**
+    Align a 64-bit value encoded in the first two inputs to a byte position specified in the third input, then store the result into a 32-bit vector register.
+
+.. _amdgpu_synid_gfx950_op_v_and_or_b32:
+
+**v_and_or_b32**
+    Calculate bitwise AND on the first two vector inputs, then compute the bitwise OR of the intermediate result and the third vector input, then store the final result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ashr_pk_i8_i32:
+
+**v_ashr_pk_i8_i32**
+    Given two <i>signed</i> 32-bit integers and a shift count, calculate the arithmetic shift right (preserving sign bit) of the two integers, saturate the two results in the signed 8-bit interval [-128, 127], pack the bytes and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ashr_pk_u8_i32:
+
+**v_ashr_pk_u8_i32**
+    Given two <i>signed</i> 32-bit integers and a shift count, calculate the arithmetic shift right (preserving sign bit) of the two integers, saturate the two results in the unsigned 8-bit interval [0, 255], pack the bytes and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ashrrev_i64:
+
+**v_ashrrev_i64**
+    Given a shift count in the <i>first</i> vector input, calculate the arithmetic shift right (preserving sign bit) of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bcnt_u32_b32:
+
+**v_bcnt_u32_b32**
+    Count the number of "1" bits in the vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bfe_i32:
+
+**v_bfe_i32**
+    Extract a signed bitfield from the first input using field offset from the second input and size from the third input, then store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bfe_u32:
+
+**v_bfe_u32**
+    Extract an unsigned bitfield from the first input using field offset from the second input and size from the third input, then store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bfi_b32:
+
+**v_bfi_b32**
+    Overwrite a bitfield in the third input with a bitfield from the second input using a mask from the first input, then store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bfm_b32:
+
+**v_bfm_b32**
+    Calculate a bitfield mask given a field offset and size and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bitop3_b16:
+
+**v_bitop3_b16**
+    Calculate the generic bitwise operation of three 16-bit vector inputs using a truth table encoded in the instruction and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_bitop3_b32:
+
+**v_bitop3_b32**
+    Calculate the generic bitwise operation of three 32-bit vector inputs using a truth table encoded in the instruction and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cubeid_f32:
+
+**v_cubeid_f32**
+    Compute the cubemap face ID of a 3D coordinate specified as three single-precision float inputs.  Store the result in <i>single-precision float</i> format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cubema_f32:
+
+**v_cubema_f32**
+    Compute the cubemap major axis of a 3D coordinate specified as three single-precision float inputs.  Store the result in <i>single-precision float</i> format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cubesc_f32:
+
+**v_cubesc_f32**
+    Compute the cubemap S coordinate of a 3D coordinate specified as three single-precision float inputs.  Store the result in <i>single-precision float</i> format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cubetc_f32:
+
+**v_cubetc_f32**
+    Compute the cubemap T coordinate of a 3D coordinate specified as three single-precision float inputs.  Store the result in <i>single-precision float</i> format into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_bf16_f32:
+
+**v_cvt_pk_bf16_f32**
+    Convert from two single-precision float inputs to a packed BF16 value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_bf8_f32:
+
+**v_cvt_pk_bf8_f32**
+    Convert from two single-precision float inputs to a packed BF8 float value with round to nearest even semantics and store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_f16_f32:
+
+**v_cvt_pk_f16_f32**
+    Convert from two single-precision float inputs to a packed half-precision value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_fp8_f32:
+
+**v_cvt_pk_fp8_f32**
+    Convert from two single-precision float inputs to a packed FP8 float value with round to nearest even semantics and store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_i16_i32:
+
+**v_cvt_pk_i16_i32**
+    Convert from two signed 32-bit integer inputs to a packed signed 16-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_u16_u32:
+
+**v_cvt_pk_u16_u32**
+    Convert from two unsigned 32-bit integer inputs to a packed unsigned 16-bit integer value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pk_u8_f32:
+
+**v_cvt_pk_u8_f32**
+    Convert a single-precision float value from the first input to an unsigned 8-bit integer value and pack the result into one byte of the third input using the second input as a byte select.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pkaccum_u8_f32:
+
+**v_cvt_pkaccum_u8_f32**
+    Convert a single-precision float value in the first input to an unsigned 8-bit integer value and store the result into one byte of the destination register using the second input as a byte select.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pknorm_i16_f16:
+
+**v_cvt_pknorm_i16_f16**
+    Convert from two half-precision float inputs to a packed signed normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pknorm_i16_f32:
+
+**v_cvt_pknorm_i16_f32**
+    Convert from two single-precision float inputs to a packed signed normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pknorm_u16_f16:
+
+**v_cvt_pknorm_u16_f16**
+    Convert from two half-precision float inputs to a packed unsigned normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pknorm_u16_f32:
+
+**v_cvt_pknorm_u16_f32**
+    Convert from two single-precision float inputs to a packed unsigned normalized short and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_pkrtz_f16_f32:
+
+**v_cvt_pkrtz_f16_f32**
+    Convert two single-precision float inputs to a packed half-precision float value using round toward zero semantics (ignore the current rounding mode), and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_2xpk16_bf6_f32:
+
+**v_cvt_scalef32_2xpk16_bf6_f32**
+    Scale packed 16-component single-precision float vectors from two source inputs using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component BF6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_2xpk16_fp6_f32:
+
+**v_cvt_scalef32_2xpk16_fp6_f32**
+    Scale packed 16-component single-precision float vectors from two source inputs using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component FP6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_f16_bf8:
+
+**v_cvt_scalef32_f16_bf8**
+    Convert from a BF8 float input to a half-precision float value, then scale the value using the exponent provided by the second single-precision float input. Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_f16_fp8:
+
+**v_cvt_scalef32_f16_fp8**
+    Convert from an FP8 float input to a half-precision float value, then scale the value using the exponent provided by the second single-precision float input. Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_f32_bf8:
+
+**v_cvt_scalef32_f32_bf8**
+    Convert from a BF8 float input to a single-precision float value, then scale the value using the exponent provided by the second single-precision float input. Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_f32_fp8:
+
+**v_cvt_scalef32_f32_fp8**
+    Convert from an FP8 float input to a single-precision float value, then scale the value using the exponent provided by the second single-precision float input. Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_bf16_bf6:
+
+**v_cvt_scalef32_pk32_bf16_bf6**
+    Convert from a packed 32-component BF6 float input to a packed BF16 float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_bf16_fp6:
+
+**v_cvt_scalef32_pk32_bf16_fp6**
+    Convert from a packed 32-component FP6 float input to a packed BF16 float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_bf6_bf16:
+
+**v_cvt_scalef32_pk32_bf6_bf16**
+    Scale a packed 32-component BF16 float input using the exponent provided by the second single-precision float input, then convert the values to a packed 32-component BF6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_bf6_f16:
+
+**v_cvt_scalef32_pk32_bf6_f16**
+    Scale a packed 32-component half-precision float input using the exponent provided by the second single-precision float input, then convert the values to a packed 32-component BF6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_f16_bf6:
+
+**v_cvt_scalef32_pk32_f16_bf6**
+    Convert from a packed 32-component BF6 float input to a packed half-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_f16_fp6:
+
+**v_cvt_scalef32_pk32_f16_fp6**
+    Convert from a packed 32-component FP6 float input to a packed half-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_f32_bf6:
+
+**v_cvt_scalef32_pk32_f32_bf6**
+    Convert from a packed 32-component BF6 float input to a packed single-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_f32_fp6:
+
+**v_cvt_scalef32_pk32_f32_fp6**
+    Convert from a packed 32-component FP6 float input to a packed single-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_fp6_bf16:
+
+**v_cvt_scalef32_pk32_fp6_bf16**
+    Scale a packed 32-component BF16 float input using the exponent provided by the second single-precision float input, then convert the values to a packed 32-component FP6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk32_fp6_f16:
+
+**v_cvt_scalef32_pk32_fp6_f16**
+    Scale a packed 32-component half-precision float input using the exponent provided by the second single-precision float input, then convert the values to a packed 32-component FP6 float value.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf16_bf8:
+
+**v_cvt_scalef32_pk_bf16_bf8**
+    Convert from a packed 2-component BF8 float input to a packed BF16 float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf16_fp4:
+
+**v_cvt_scalef32_pk_bf16_fp4**
+    Convert from a packed 2-component FP4 float input to a packed BF16 float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf16_fp8:
+
+**v_cvt_scalef32_pk_bf16_fp8**
+    Convert from a packed 2-component FP8 float input to a packed BF16 float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf8_bf16:
+
+**v_cvt_scalef32_pk_bf8_bf16**
+    Scale a packed 2-component BF16 float input using the exponent provided by the second single-precision float input, then convert the values to a packed BF8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf8_f16:
+
+**v_cvt_scalef32_pk_bf8_f16**
+    Scale a packed 2-component half-precision float input using the exponent provided by the second single-precision float input, then convert the values to a packed BF8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_bf8_f32:
+
+**v_cvt_scalef32_pk_bf8_f32**
+    Scale two single-precision float inputs using the exponent provided by the third single-precision float input, then convert the values to a packed BF8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f16_bf8:
+
+**v_cvt_scalef32_pk_f16_bf8**
+    Convert from a packed 2-component BF8 float input to a packed half-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f16_fp4:
+
+**v_cvt_scalef32_pk_f16_fp4**
+    Convert from a packed 2-component FP4 float input to a packed half-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f16_fp8:
+
+**v_cvt_scalef32_pk_f16_fp8**
+    Convert from a packed 2-component FP8 float input to a packed half-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f32_bf8:
+
+**v_cvt_scalef32_pk_f32_bf8**
+    Convert from a packed 2-component BF8 float input to a packed single-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f32_fp4:
+
+**v_cvt_scalef32_pk_f32_fp4**
+    Convert from a packed 2-component FP4 float input to a packed single-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register. The value to convert is loaded from 8 bits of the input using OPSEL[1:0] to determine which byte to read.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_f32_fp8:
+
+**v_cvt_scalef32_pk_f32_fp8**
+    Convert from a packed 2-component FP8 float input to a packed single-precision float value, then scale the packed values using the exponent provided by the second single-precision float input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp4_bf16:
+
+**v_cvt_scalef32_pk_fp4_bf16**
+    Scale a packed 2-component BF16 float input using the exponent provided by the second single-precision float input, then convert the values to a packed FP4 float value with round toward nearest even semantics. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp4_f16:
+
+**v_cvt_scalef32_pk_fp4_f16**
+    Scale a packed 2-component half-precision float input using the exponent provided by the second single-precision float input, then convert the values to a packed FP4 float value with round toward nearest even semantics. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp4_f32:
+
+**v_cvt_scalef32_pk_fp4_f32**
+    Scale two single-precision float inputs using the exponent provided by the third single-precision float input, then convert the values to a packed FP4 float value with round toward nearest even semantics. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp8_bf16:
+
+**v_cvt_scalef32_pk_fp8_bf16**
+    Scale a packed 2-component BF16 float input using the exponent provided by the second single-precision float input, then convert the values to a packed FP8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp8_f16:
+
+**v_cvt_scalef32_pk_fp8_f16**
+    Scale a packed 2-component half-precision float input using the exponent provided by the second single-precision float input, then convert the values to a packed FP8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_pk_fp8_f32:
+
+**v_cvt_scalef32_pk_fp8_f32**
+    Scale two single-precision float inputs using the exponent provided by the third single-precision float input, then convert the values to a packed FP8 float value with round toward nearest even semantics. Store the result into 16 bits of a vector register using OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_bf8_bf16:
+
+**v_cvt_scalef32_sr_bf8_bf16**
+    Scale a BF16 float input using the exponent provided by the third single-precision float input, then convert the values to a BF8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_bf8_f16:
+
+**v_cvt_scalef32_sr_bf8_f16**
+    Scale a half-precision float input using the exponent provided by the third single-precision float input, then convert the values to a BF8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_bf8_f32:
+
+**v_cvt_scalef32_sr_bf8_f32**
+    Scale a single-precision float input using the exponent provided by the third single-precision float input, then convert the values to a BF8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_fp8_bf16:
+
+**v_cvt_scalef32_sr_fp8_bf16**
+    Scale a BF16 float input using the exponent provided by the third single-precision float input, then convert the values to an FP8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_fp8_f16:
+
+**v_cvt_scalef32_sr_fp8_f16**
+    Scale a half-precision float input using the exponent provided by the third single-precision float input, then convert the values to an FP8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_fp8_f32:
+
+**v_cvt_scalef32_sr_fp8_f32**
+    Scale a single-precision float input using the exponent provided by the third single-precision float input, then convert the values to an FP8 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_bf6_bf16:
+
+**v_cvt_scalef32_sr_pk32_bf6_bf16**
+    Scale a packed 32-component BF16 float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component BF6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_bf6_f16:
+
+**v_cvt_scalef32_sr_pk32_bf6_f16**
+    Scale a packed 32-component half-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component BF6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_bf6_f32:
+
+**v_cvt_scalef32_sr_pk32_bf6_f32**
+    Scale a packed 32-component single-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component BF6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_fp6_bf16:
+
+**v_cvt_scalef32_sr_pk32_fp6_bf16**
+    Scale a packed 32-component BF16 float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component FP6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_fp6_f16:
+
+**v_cvt_scalef32_sr_pk32_fp6_f16**
+    Scale a packed 32-component half-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component FP6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk32_fp6_f32:
+
+**v_cvt_scalef32_sr_pk32_fp6_f32**
+    Scale a packed 32-component single-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed 32-component FP6 float value with stochastic rounding using seed data from the second input.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk_fp4_bf16:
+
+**v_cvt_scalef32_sr_pk_fp4_bf16**
+    Scale a packed 2-component BF16 float input using the exponent provided by the third single-precision float input, then convert the values to a packed FP4 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk_fp4_f16:
+
+**v_cvt_scalef32_sr_pk_fp4_f16**
+    Scale a packed 2-component half-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed FP4 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_scalef32_sr_pk_fp4_f32:
+
+**v_cvt_scalef32_sr_pk_fp4_f32**
+    Scale a packed 2-component single-precision float input using the exponent provided by the third single-precision float input, then convert the values to a packed FP4 float value with stochastic rounding using seed data from the second input. Store the result into 8 bits of a vector register using OPSEL[3:2] to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_sr_bf16_f32:
+
+**v_cvt_sr_bf16_f32**
+    Convert from a single-precision float input to a BF16 value with stochastic rounding using seed data from the second input.  Store the result into 16 bits of a vector register using OPSEL to determine which word of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_sr_bf8_f32:
+
+**v_cvt_sr_bf8_f32**
+    Convert from a single-precision float input to a BF8 value with stochastic rounding using seed data from the second input.  Store the result into 8 bits of a vector register using OPSEL to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_sr_f16_f32:
+
+**v_cvt_sr_f16_f32**
+    Convert from a single-precision float input to a half-precision value with stochastic rounding using seed data from the second input.  Store the result into 16 bits of a vector register using OPSEL to determine which word of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_cvt_sr_fp8_f32:
+
+**v_cvt_sr_fp8_f32**
+    Convert from a single-precision float input to an FP8 value with stochastic rounding using seed data from the second input.  Store the result into 8 bits of a vector register using OPSEL to determine which byte of the destination to overwrite.
+
+.. _amdgpu_synid_gfx950_op_v_div_fixup_f16:
+
+**v_div_fixup_f16**
+    Given a half-precision float quotient in the first input, a denominator in the second input and a numerator in the third input, detect and apply corner cases related to division, including divide by zero, NaN inputs and overflow, and modify the quotient accordingly.  Generate any invalid, denormal and divide-by-zero exceptions that are a result of the division.  Store the modified quotient into a vector register.  This operation handles corner cases in a division macro such as divide by zero and NaN inputs.  This operation is well defined when the quotient is approximately equal to the numerator divided by the denominator.  Other inputs produce a predictable result but may not be mathematically useful.
+
+.. _amdgpu_synid_gfx950_op_v_div_fixup_f32:
+
+**v_div_fixup_f32**
+    Given a single-precision float quotient in the first input, a denominator in the second input and a numerator in the third input, detect and apply corner cases related to division, including divide by zero, NaN inputs and overflow, and modify the quotient accordingly.  Generate any invalid, denormal and divide-by-zero exceptions that are a result of the division.  Store the modified quotient into a vector register.  This operation handles corner cases in a division macro such as divide by zero and NaN inputs.  This operation is well defined when the quotient is approximately equal to the numerator divided by the denominator.  Other inputs produce a predictable result but may not be mathematically useful.
+
+.. _amdgpu_synid_gfx950_op_v_div_fixup_f64:
+
+**v_div_fixup_f64**
+    Given a double-precision float quotient in the first input, a denominator in the second input and a numerator in the third input, detect and apply corner cases related to division, including divide by zero, NaN inputs and overflow, and modify the quotient accordingly.  Generate any invalid, denormal and divide-by-zero exceptions that are a result of the division.  Store the modified quotient into a vector register.  This operation handles corner cases in a division macro such as divide by zero and NaN inputs.  This operation is well defined when the quotient is approximately equal to the numerator divided by the denominator.  Other inputs produce a predictable result but may not be mathematically useful.
+
+.. _amdgpu_synid_gfx950_op_v_div_fixup_legacy_f16:
+
+**v_div_fixup_legacy_f16**
+    Half precision division fixup. Has non-standard rule for OPSEL.S0 = Quotient, S1 = Denominator, S2 = Numerator.Given a numerator, denominator, and quotient from a divide, this opcode detects and applies specific case numerics, touching up the quotient if necessary.  This opcode also generates invalid, denorm and divide by zero exceptions caused by the division.
+
+.. _amdgpu_synid_gfx950_op_v_div_fmas_f32:
+
+**v_div_fmas_f32**
+    Multiply two single-precision float inputs and add a third input using fused multiply add, then scale the exponent of the result by a fixed factor if the vector condition code is set.  Store the result into a vector register.  This operation is designed for use in floating point division macros and relies on V_DIV_SCALE_F32 to set the vector condition code iff the quotient requires post-scaling.
+
+.. _amdgpu_synid_gfx950_op_v_div_fmas_f64:
+
+**v_div_fmas_f64**
+    Multiply two double-precision float inputs and add a third input using fused multiply add, then scale the exponent of the result by a fixed factor if the vector condition code is set.  Store the result into a vector register.  This operation is designed for use in floating point division macros and relies on V_DIV_SCALE_F64 to set the vector condition code iff the quotient requires post-scaling.
+
+.. _amdgpu_synid_gfx950_op_v_div_scale_f32:
+
+**v_div_scale_f32**
+    Given a single-precision float value to scale in the first input, a denominator in the second input and a numerator in the third input, scale the first input for division if required to avoid subnormal terms appearing during application of the Newton-Raphson correction method.  Store the scaled result into a vector register and set the vector condition code iff post-scaling is required.  This operation is designed for use in a high precision division macro.  The first input should be the same value as either the second or third input; other scale values produce predictable results but may not be mathematically useful. The vector condition code is used by V_DIV_FMAS_F32 to determine if the quotient requires post-scaling.
+
+.. _amdgpu_synid_gfx950_op_v_div_scale_f64:
+
+**v_div_scale_f64**
+    Given a double-precision float value to scale in the first input, a denominator in the second input and a numerator in the third input, scale the first input for division if required to avoid subnormal terms appearing during application of the Newton-Raphson correction method.  Store the scaled result into a vector register and set the vector condition code iff post-scaling is required.  This operation is designed for use in a high precision division macro.  The first input should be the same value as either the second or third input; other scale values produce predictable results but may not be mathematically useful. The vector condition code is used by V_DIV_FMAS_F64 to determine if the quotient requires post-scaling.
+
+.. _amdgpu_synid_gfx950_op_v_fma_f16:
+
+**v_fma_f16**
+    Multiply two half-precision float inputs and add a third input using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fma_f32:
+
+**v_fma_f32**
+    Multiply two single-precision float inputs and add a third input using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fma_f64:
+
+**v_fma_f64**
+    Multiply two double-precision float inputs and add a third input using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_fma_legacy_f16:
+
+**v_fma_legacy_f16**
+    Fused half precision multiply add.  Implements IEEE rules and non-standard rule for OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_ldexp_f32:
+
+**v_ldexp_f32**
+    Multiply the first input, a floating point value, by an integral power of 2 specified in the second input, a signed integer value, and store the floating point result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_ldexp_f64:
+
+**v_ldexp_f64**
+    Multiply the first input, a floating point value, by an integral power of 2 specified in the second input, a signed integer value, and store the floating point result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lerp_u8:
+
+**v_lerp_u8**
+    Average two 4-D vectors stored as packed bytes in the first two inputs with rounding control provided by the third input, then store the result into a vector register. Each byte in the third input acts as a rounding mode for the corresponding element; if the LSB is set then 0.5 rounds up, otherwise 0.5 truncates.
+
+.. _amdgpu_synid_gfx950_op_v_lshl_add_u32:
+
+**v_lshl_add_u32**
+    Given a shift count in the second input, calculate the logical shift left of the first input, then add the third input to the intermediate result, then store the final result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshl_add_u64:
+
+**v_lshl_add_u64**
+    Given a shift count in the second input, calculate the logical shift left of the first input, then add the third input to the intermediate result, then store the final result into a vector register.  For this opcode the shift count must be between 0 and 4, higher shift counts are unsupported.
+
+.. _amdgpu_synid_gfx950_op_v_lshl_or_b32:
+
+**v_lshl_or_b32**
+    Given a shift count in the second input, calculate the logical shift left of the first input, then calculate the bitwise OR of the intermediate result and the third input, then store the final result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshlrev_b64:
+
+**v_lshlrev_b64**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift left of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_lshrrev_b64:
+
+**v_lshrrev_b64**
+    Given a shift count in the <i>first</i> vector input, calculate the logical shift right of the <i>second</i> vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_f16:
+
+**v_mad_f16**
+    Multiply two half-precision float inputs and add a third input, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_i16:
+
+**v_mad_i16**
+    Multiply two signed 16-bit integer inputs, add a signed 16-bit integer value from a third input, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_i32_i16:
+
+**v_mad_i32_i16**
+    Multiply two signed 16-bit integer inputs in the signed 32-bit integer domain, add a signed 32-bit integer value from a third input, and store the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_i32_i24:
+
+**v_mad_i32_i24**
+    Multiply two signed 24-bit integer inputs in the signed 32-bit integer domain, add a signed 32-bit integer value from a third input, and store the result as a signed 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_i64_i32:
+
+**v_mad_i64_i32**
+    Multiply two signed integer inputs, add a third signed integer input, store the result into a 64-bit vector register and store the overflow/carryout into a scalar mask register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_legacy_f16:
+
+**v_mad_legacy_f16**
+    Multiply add of FP16 values.  Implements IEEE rules and non-standard rule for OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_mad_legacy_i16:
+
+**v_mad_legacy_i16**
+    Multiply add of signed short values.  Has non-standard rule for OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_mad_legacy_u16:
+
+**v_mad_legacy_u16**
+    Multiply add of unsigned short values.  Has non-standard rule for OPSEL.
+
+.. _amdgpu_synid_gfx950_op_v_mad_u16:
+
+**v_mad_u16**
+    Multiply two unsigned 16-bit integer inputs, add an unsigned 16-bit integer value from a third input, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_u32_u16:
+
+**v_mad_u32_u16**
+    Multiply two unsigned 16-bit integer inputs in the unsigned 32-bit integer domain, add an unsigned 32-bit integer value from a third input, and store the result as an unsigned 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_u32_u24:
+
+**v_mad_u32_u24**
+    Multiply two unsigned 24-bit integer inputs in the unsigned 32-bit integer domain, add a unsigned 32-bit integer value from a third input, and store the result as an unsigned 32-bit integer into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_u64_u32:
+
+**v_mad_u64_u32**
+    Multiply two unsigned integer inputs, add a third unsigned integer input, store the result into a 64-bit vector register and store the overflow/carryout into a scalar mask register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_f16:
+
+**v_max3_f16**
+    Select the maximum of three half-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_f32:
+
+**v_max3_f32**
+    Select the maximum of three single-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_i16:
+
+**v_max3_i16**
+    Select the maximum of three signed 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_i32:
+
+**v_max3_i32**
+    Select the maximum of three signed 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_u16:
+
+**v_max3_u16**
+    Select the maximum of three unsigned 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max3_u32:
+
+**v_max3_u32**
+    Select the maximum of three unsigned 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_max_f64:
+
+**v_max_f64**
+    Select the maximum of two double-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_maximum3_f32:
+
+**v_maximum3_f32**
+    Select the IEEE maximum() of three single-precision float inputs and store the result into a vector register.A signaling NaN in either argument is propagated to the result.
+
+.. _amdgpu_synid_gfx950_op_v_mbcnt_hi_u32_b32:
+
+**v_mbcnt_hi_u32_b32**
+    For each lane 32 <= <i>N</i> < 64, examine the <i>N</i> least significant bits of the first input and count how many of those bits are "1".  For lane positions 0 <= <i>N</i> < 32 <i>no</i> bits are examined and the count is zero.  Add this count to the value in the second input and store the result into a vector register.  In conjunction with V_MBCNT_LO_U32_B32 and with a vector condition code as input, this counts the number of lanes at or below the current lane number that have set their vector condition code bit.
+
+.. _amdgpu_synid_gfx950_op_v_mbcnt_lo_u32_b32:
+
+**v_mbcnt_lo_u32_b32**
+    For each lane 0 <= <i>N</i> < 32, examine the <i>N</i> least significant bits of the first input and count how many of those bits are "1".  For each lane 32 <= <i>N</i> < 64, all "1" bits in the first input are counted.  Add this count to the value in the second input and store the result into a vector register.  In conjunction with V_MBCNT_HI_U32_B32 and with a vector condition code as input, this counts the number of lanes at or below the current lane number that have set their vector condition code bit.
+
+.. _amdgpu_synid_gfx950_op_v_med3_f16:
+
+**v_med3_f16**
+    Select the median of three half-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_med3_f32:
+
+**v_med3_f32**
+    Select the median of three single-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_med3_i16:
+
+**v_med3_i16**
+    Select the median of three signed 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_med3_i32:
+
+**v_med3_i32**
+    Select the median of three signed 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_med3_u16:
+
+**v_med3_u16**
+    Select the median of three unsigned 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_med3_u32:
+
+**v_med3_u32**
+    Select the median of three unsigned 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_f16:
+
+**v_min3_f16**
+    Select the minimum of three half-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_f32:
+
+**v_min3_f32**
+    Select the minimum of three single-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_i16:
+
+**v_min3_i16**
+    Select the minimum of three signed 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_i32:
+
+**v_min3_i32**
+    Select the minimum of three signed 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_u16:
+
+**v_min3_u16**
+    Select the minimum of three unsigned 16-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min3_u32:
+
+**v_min3_u32**
+    Select the minimum of three unsigned 32-bit integer inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_min_f64:
+
+**v_min_f64**
+    Select the minimum of two double-precision float inputs and store the selected value into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_minimum3_f32:
+
+**v_minimum3_f32**
+    Select the IEEE minimum() of three single-precision float inputs and store the result into a vector register.A signaling NaN in either argument is propagated to the result.
+
+.. _amdgpu_synid_gfx950_op_v_mqsad_pk_u16_u8:
+
+**v_mqsad_pk_u16_u8**
+    Perform the V_MSAD_U8 operation four times using different slices of the first array, all entries of the second array and each entry of the third array.  Truncate each result to 16 bits, pack the values into a 4-entry array and store the array into a vector register.  The first input is an 8-entry array of unsigned 8-bit integers, the second input is a 4-entry array of unsigned 8-bit integers and the third input is a 4-entry array of unsigned 16-bit integers.
+
+.. _amdgpu_synid_gfx950_op_v_mqsad_u32_u8:
+
+**v_mqsad_u32_u8**
+    Perform the V_MSAD_U8 operation four times using different slices of the first array, all entries of the second array and each entry of the third array.  Pack each 32-bit value into a 4-entry array and store the array into a vector register.  The first input is an 8-entry array of unsigned 8-bit integers, the second input is a 4-entry array of unsigned 8-bit integers and the third input is a 4-entry array of unsigned 32-bit integers.
+
+.. _amdgpu_synid_gfx950_op_v_msad_u8:
+
+**v_msad_u8**
+    Calculate the sum of absolute differences of elements in two packed 4-component unsigned 8-bit integer inputs, except that elements where the <i>second</i> input (known as the reference input) is zero are not included in the sum.  Add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_f64:
+
+**v_mul_f64**
+    Multiply two floating point inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_i32:
+
+**v_mul_hi_i32**
+    Multiply two signed 32-bit integer inputs and store the high 32 bits of the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_hi_u32:
+
+**v_mul_hi_u32**
+    Multiply two unsigned 32-bit integer inputs and store the high 32 bits of the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mul_legacy_f32:
+
+**v_mul_legacy_f32**
+    Multiply two floating point inputs and store the result into a vector register. Follows DX9 rules where 0.0 times anything produces 0.0 (this differs from other APIs when the other input is infinity or NaN).
+
+.. _amdgpu_synid_gfx950_op_v_mul_lo_u32:
+
+**v_mul_lo_u32**
+    Multiply two unsigned 32-bit integer inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_or3_b32:
+
+**v_or3_b32**
+    Calculate the bitwise OR of three vector inputs and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pack_b32_f16:
+
+**v_pack_b32_f16**
+    Pack two half-precision float values into a single 32-bit value and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_perm_b32:
+
+**v_perm_b32**
+    Permute a 64-bit value constructed from two vector inputs (most significant bits come from the first input) using a per-lane selector from the third input.  The lane selector allows each byte of the result to choose from any of the 8 input bytes, perform sign extension or pad with 0/1 bits.  Store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_qsad_pk_u16_u8:
+
+**v_qsad_pk_u16_u8**
+    Perform the V_SAD_U8 operation four times using different slices of the first array, all entries of the second array and each entry of the third array.  Truncate each result to 16 bits, pack the values into a 4-entry array and store the array into a vector register.  The first input is an 8-entry array of unsigned 8-bit integers, the second input is a 4-entry array of unsigned 8-bit integers and the third input is a 4-entry array of unsigned 16-bit integers.
+
+.. _amdgpu_synid_gfx950_op_v_readlane_b32:
+
+**v_readlane_b32**
+    Read the scalar value in the specified lane of the first input where the lane select is in the second input.  Store the result into a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_sad_hi_u8:
+
+**v_sad_hi_u8**
+    Calculate the sum of absolute differences of elements in two packed 4-component unsigned 8-bit integer inputs, shift the sum left by 16 bits, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sad_u16:
+
+**v_sad_u16**
+    Calculate the sum of absolute differences of elements in two packed 2-component unsigned 16-bit integer inputs, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sad_u32:
+
+**v_sad_u32**
+    Calculate the absolute difference of two unsigned 32-bit integer inputs, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sad_u8:
+
+**v_sad_u8**
+    Calculate the sum of absolute differences of elements in two packed 4-component unsigned 8-bit integer inputs, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_sub_i16:
+
+**v_sub_i16**
+    Subtract the second signed 16-bit integer input from the first input and store the result into a vector register. No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_sub_i32:
+
+**v_sub_i32**
+    Subtract the second signed 32-bit integer input from the first input and store the result into a vector register. No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_trig_preop_f64:
+
+**v_trig_preop_f64**
+    Look up a 53-bit segment of 2/PI using an integer segment select in the second input.  Scale the intermediate result by the exponent from the first double-precision float input and store the double-precision float result into a vector register.  This operation returns an aligned, double precision segment of 2/PI needed to do trigonometric argument reduction on the floating point input.  Multiple segments can be accessed using the first input.  Rounding is toward zero.  Large floating point inputs (with an exponent > 1968) are scaled to avoid loss of precision through denormalization.
+
+.. _amdgpu_synid_gfx950_op_v_writelane_b32:
+
+**v_writelane_b32**
+    Write the scalar value in the first input into the specified lane of a vector register where the lane select is in the second input.
+
+.. _amdgpu_synid_gfx950_op_v_xad_u32:
+
+**v_xad_u32**
+    Calculate bitwise XOR of the first two vector inputs, then add the third vector input to the intermediate result, then store the final result into a vector register.
+
+VOP3P
+-----
+
+.. _amdgpu_synid_gfx950_op_v_accvgpr_read:
+
+**v_accvgpr_read**
+    Move 32 bits of data from an accumulator vector register into an architectural vector register.
+
+.. _amdgpu_synid_gfx950_op_v_accvgpr_write:
+
+**v_accvgpr_write**
+    Move 32 bits of data from an architectural vector register into an accumulator vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2_f32_bf16:
+
+**v_dot2_f32_bf16**
+    Calculate the dot product of BF16 float 2-vectors from the first and second inputs, convert the product to single-precision float format, add the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2_f32_f16:
+
+**v_dot2_f32_f16**
+    Compute the dot product of two packed 2-D half-precision float inputs in the single-precision float domain, add a single-precision float value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2_i32_i16:
+
+**v_dot2_i32_i16**
+    Compute the dot product of two packed 2-D signed 16-bit integer inputs in the signed 32-bit integer domain, add a signed 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot2_u32_u16:
+
+**v_dot2_u32_u16**
+    Compute the dot product of two packed 2-D unsigned 16-bit integer inputs in the unsigned 32-bit integer domain, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot4_i32_i8:
+
+**v_dot4_i32_i8**
+    Compute the dot product of two packed 4-D signed 8-bit integer inputs in the signed 32-bit integer domain, add a signed 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot4_u32_u8:
+
+**v_dot4_u32_u8**
+    Compute the dot product of two packed 4-D unsigned 8-bit integer inputs in the unsigned 32-bit integer domain, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot8_i32_i4:
+
+**v_dot8_i32_i4**
+    Compute the dot product of two packed 8-D signed 4-bit integer inputs in the signed 32-bit integer domain, add a signed 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_dot8_u32_u4:
+
+**v_dot8_u32_u4**
+    Compute the dot product of two packed 8-D unsigned 4-bit integer inputs in the unsigned 32-bit integer domain, add an unsigned 32-bit integer value from the third input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_mad_mix_f32:
+
+**v_mad_mix_f32**
+    Multiply two inputs and add a third input where the inputs are a mix of half-precision float and single-precision float values.   Store the result into  a vector register.  Size and location of the three inputs are controlled by <tt>{ OPSEL_HI[i], OPSEL[i] }</tt>: <tt>0=src[31:0]</tt>, <tt>1=src[31:0]</tt>, <tt>2=src[15:0]</tt>, <tt>3=src[31:16]</tt>.  For MIX opcodes the NEG_HI instruction field acts as an absolute-value modifier for the three inputs.
+
+.. _amdgpu_synid_gfx950_op_v_mad_mixhi_f16:
+
+**v_mad_mixhi_f16**
+    Multiply two inputs and add a third input where the inputs are a mix of half-precision float and single-precision float values.  Convert the result to a half-precision float. Store the result into the high bits of a vector register.  Size and location of the three inputs are controlled by <tt>{ OPSEL_HI[i], OPSEL[i] }</tt>: <tt>0=src[31:0]</tt>, <tt>1=src[31:0]</tt>, <tt>2=src[15:0]</tt>, <tt>3=src[31:16]</tt>.  For MIX opcodes the NEG_HI instruction field acts as an absolute-value modifier for the three inputs.
+
+.. _amdgpu_synid_gfx950_op_v_mad_mixlo_f16:
+
+**v_mad_mixlo_f16**
+    Multiply two inputs and add a third input where the inputs are a mix of half-precision float and single-precision float values.  Convert the result to a half-precision float. Store the result into the low bits of a vector register.  Size and location of the three inputs are controlled by <tt>{ OPSEL_HI[i], OPSEL[i] }</tt>: <tt>0=src[31:0]</tt>, <tt>1=src[31:0]</tt>, <tt>2=src[15:0]</tt>, <tt>3=src[31:16]</tt>.  For MIX opcodes the NEG_HI instruction field acts as an absolute-value modifier for the three inputs.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x128_f8f6f4:
+
+**v_mfma_f32_16x16x128_f8f6f4**
+    Multiply the 16x128 matrix in the first input by the 128x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x128) * B (128x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A may be one of several small float formats determined by CBSZ.  Matrix B may be one of several small float formats determined by BLGP.  The formats are selected via the following table::
+
+        0 	FP8 E4M3
+        1   	FP8 E5M2
+        2   	FP6 E2M3
+        3   	FP6 E3M2
+        4   	FP4 E2M1
+
+    Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x16_bf16:
+
+**v_mfma_f32_16x16x16_bf16**
+    Multiply the 16x16 matrix in the first input by the 16x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x16) * B (16x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x16_f16:
+
+**v_mfma_f32_16x16x16_f16**
+    Multiply the 16x16 matrix in the first input by the 16x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x16) * B (16x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x1_4b_f32:
+
+**v_mfma_f32_16x16x1_4b_f32**
+    Multiply the 16x1 matrix in the first input by the 1x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x1) * B (1x16) + C (16x16) @text  This instruction performs 4 matrix multiplies.  Each operand contains 4 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are single-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_bf16:
+
+**v_mfma_f32_16x16x32_bf16**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_bf8_bf8:
+
+**v_mfma_f32_16x16x32_bf8_bf8**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is BF8 float format.  Matrix B is BF8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_bf8_fp8:
+
+**v_mfma_f32_16x16x32_bf8_fp8**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is BF8 float format.  Matrix B is FP8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_f16:
+
+**v_mfma_f32_16x16x32_f16**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_fp8_bf8:
+
+**v_mfma_f32_16x16x32_fp8_bf8**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is FP8 float format.  Matrix B is BF8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x32_fp8_fp8:
+
+**v_mfma_f32_16x16x32_fp8_fp8**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is FP8 float format.  Matrix B is FP8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x4_4b_bf16:
+
+**v_mfma_f32_16x16x4_4b_bf16**
+    Multiply the 16x4 matrix in the first input by the 4x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x4) * B (4x16) + C (16x16) @text  This instruction performs 4 matrix multiplies.  Each operand contains 4 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x4_4b_f16:
+
+**v_mfma_f32_16x16x4_4b_f16**
+    Multiply the 16x4 matrix in the first input by the 4x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x4) * B (4x16) + C (16x16) @text  This instruction performs 4 matrix multiplies.  Each operand contains 4 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_16x16x4_f32:
+
+**v_mfma_f32_16x16x4_f32**
+    Multiply the 16x4 matrix in the first input by the 4x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x4) * B (4x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are single-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_bf16:
+
+**v_mfma_f32_32x32x16_bf16**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_bf8_bf8:
+
+**v_mfma_f32_32x32x16_bf8_bf8**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is BF8 float format.  Matrix B is BF8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_bf8_fp8:
+
+**v_mfma_f32_32x32x16_bf8_fp8**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is BF8 float format.  Matrix B is FP8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_f16:
+
+**v_mfma_f32_32x32x16_f16**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_fp8_bf8:
+
+**v_mfma_f32_32x32x16_fp8_bf8**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is FP8 float format.  Matrix B is BF8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x16_fp8_fp8:
+
+**v_mfma_f32_32x32x16_fp8_fp8**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is FP8 float format.  Matrix B is FP8 float format. Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x1_2b_f32:
+
+**v_mfma_f32_32x32x1_2b_f32**
+    Multiply the 32x1 matrix in the first input by the 1x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x1) * B (1x32) + C (32x32) @text  This instruction performs 2 matrix multiplies.  Each operand contains 2 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are single-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x2_f32:
+
+**v_mfma_f32_32x32x2_f32**
+    Multiply the 32x2 matrix in the first input by the 2x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x2) * B (2x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are single-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x4_2b_bf16:
+
+**v_mfma_f32_32x32x4_2b_bf16**
+    Multiply the 32x4 matrix in the first input by the 4x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x4) * B (4x32) + C (32x32) @text  This instruction performs 2 matrix multiplies.  Each operand contains 2 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x4_2b_f16:
+
+**v_mfma_f32_32x32x4_2b_f16**
+    Multiply the 32x4 matrix in the first input by the 4x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x4) * B (4x32) + C (32x32) @text  This instruction performs 2 matrix multiplies.  Each operand contains 2 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x64_f8f6f4:
+
+**v_mfma_f32_32x32x64_f8f6f4**
+    Multiply the 32x64 matrix in the first input by the 64x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x64) * B (64x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A may be one of several small float formats determined by CBSZ.  Matrix B may be one of several small float formats determined by BLGP.  The formats are selected via the following table::
+
+        0 	FP8 E4M3
+        1   	FP8 E5M2
+        2   	FP6 E2M3
+        3   	FP6 E3M2
+        4   	FP4 E2M1
+
+    Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x8_bf16:
+
+**v_mfma_f32_32x32x8_bf16**
+    Multiply the 32x8 matrix in the first input by the 8x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x8) * B (8x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_32x32x8_f16:
+
+**v_mfma_f32_32x32x8_f16**
+    Multiply the 32x8 matrix in the first input by the 8x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x8) * B (8x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_4x4x1_16b_f32:
+
+**v_mfma_f32_4x4x1_16b_f32**
+    Multiply the 4x1 matrix in the first input by the 1x4 matrix in the second input and add the 4x4 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (4x1) * B (1x4) + C (4x4) @text  This instruction performs 16 matrix multiplies.  Each operand contains 16 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are single-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_4x4x4_16b_bf16:
+
+**v_mfma_f32_4x4x4_16b_bf16**
+    Multiply the 4x4 matrix in the first input by the 4x4 matrix in the second input and add the 4x4 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (4x4) * B (4x4) + C (4x4) @text  This instruction performs 16 matrix multiplies.  Each operand contains 16 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are BF16 float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f32_4x4x4_16b_f16:
+
+**v_mfma_f32_4x4x4_16b_f16**
+    Multiply the 4x4 matrix in the first input by the 4x4 matrix in the second input and add the 4x4 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (4x4) * B (4x4) + C (4x4) @text  This instruction performs 16 matrix multiplies.  Each operand contains 16 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are half-precision float format.  Matrices C and D are single-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f64_16x16x4_f64:
+
+**v_mfma_f64_16x16x4_f64**
+    Multiply the 16x4 matrix in the first input by the 4x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x4) * B (4x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are double-precision float format.  Matrices C and D are double-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_f64_4x4x4_4b_f64:
+
+**v_mfma_f64_4x4x4_4b_f64**
+    Multiply the 4x4 matrix in the first input by the 4x4 matrix in the second input and add the 4x4 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (4x4) * B (4x4) + C (4x4) @text  This instruction performs 4 matrix multiplies.  Each operand contains 4 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are double-precision float format.  Matrices C and D are double-precision float format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_16x16x32_i8:
+
+**v_mfma_i32_16x16x32_i8**
+    Multiply the 16x32 matrix in the first input by the 32x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x32) * B (32x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_16x16x4_4b_i8:
+
+**v_mfma_i32_16x16x4_4b_i8**
+    Multiply the 16x4 matrix in the first input by the 4x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x4) * B (4x16) + C (16x16) @text  This instruction performs 4 matrix multiplies.  Each operand contains 4 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_16x16x64_i8:
+
+**v_mfma_i32_16x16x64_i8**
+    Multiply the 16x64 matrix in the first input by the 64x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x64) * B (64x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_32x32x16_i8:
+
+**v_mfma_i32_32x32x16_i8**
+    Multiply the 32x16 matrix in the first input by the 16x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x16) * B (16x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_32x32x32_i8:
+
+**v_mfma_i32_32x32x32_i8**
+    Multiply the 32x32 matrix in the first input by the 32x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x32) * B (32x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_32x32x4_2b_i8:
+
+**v_mfma_i32_32x32x4_2b_i8**
+    Multiply the 32x4 matrix in the first input by the 4x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x4) * B (4x32) + C (32x32) @text  This instruction performs 2 matrix multiplies.  Each operand contains 2 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_i32_4x4x4_16b_i8:
+
+**v_mfma_i32_4x4x4_16b_i8**
+    Multiply the 4x4 matrix in the first input by the 4x4 matrix in the second input and add the 4x4 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (4x4) * B (4x4) + C (4x4) @text  This instruction performs 16 matrix multiplies.  Each operand contains 16 matrices back to back, and each matrix has elements distributed across all lanes of the wave.  Each matrix multiple is computed and the row-column dot products are distributed across the vector ALU for higher performance.  The result matrices are stored back-to-back in the destination vector registers.Matrices A and B are signed 8-bit integer format.  Matrices C and D are signed 32-bit integer format.
+
+.. _amdgpu_synid_gfx950_op_v_pk_add_f16:
+
+**v_pk_add_f16**
+    Add two packed half-precision float inputs component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_pk_add_f32:
+
+**v_pk_add_f32**
+    Add two packed single-precision float inputs component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_pk_add_i16:
+
+**v_pk_add_i16**
+    Add two packed signed 16-bit integer inputs component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_pk_add_u16:
+
+**v_pk_add_u16**
+    Add two packed unsigned 16-bit integer inputs component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_pk_ashrrev_i16:
+
+**v_pk_ashrrev_i16**
+    Given a packed shift count in the <i>first</i> vector input, calculate the component-wise arithmetic shift right (preserving sign bit) of the <i>second</i> packed vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_fma_f16:
+
+**v_pk_fma_f16**
+    Multiply two packed half-precision float inputs component-wise and add a third input component-wise using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_fma_f32:
+
+**v_pk_fma_f32**
+    Multiply two packed single-precision float inputs component-wise and add a third input component-wise using fused multiply add, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_lshlrev_b16:
+
+**v_pk_lshlrev_b16**
+    Given a packed shift count in the <i>first</i> vector input, calculate the component-wise logical shift left of the <i>second</i> packed vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_lshrrev_b16:
+
+**v_pk_lshrrev_b16**
+    Given a packed shift count in the <i>first</i> vector input, calculate the component-wise logical shift right of the <i>second</i> packed vector input and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mad_i16:
+
+**v_pk_mad_i16**
+    Multiply two packed signed 16-bit integer inputs component-wise, add a packed signed 16-bit integer value from a third input component-wise, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mad_u16:
+
+**v_pk_mad_u16**
+    Multiply two packed unsigned 16-bit integer inputs component-wise, add a packed unsigned 16-bit integer value from a third input component-wise, and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_max_f16:
+
+**v_pk_max_f16**
+    Select the component-wise maximum of two packed half-precision float inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_max_i16:
+
+**v_pk_max_i16**
+    Select the component-wise maximum of two packed signed 16-bit integer inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_max_u16:
+
+**v_pk_max_u16**
+    Select the component-wise maximum of two packed unsigned 16-bit integer inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_maximum3_f16:
+
+**v_pk_maximum3_f16**
+    Select the component-wise IEEE maximum() of three half-precision float inputs and store the result into a vector register.A signaling NaN in either argument is propagated to the result.
+
+.. _amdgpu_synid_gfx950_op_v_pk_min_f16:
+
+**v_pk_min_f16**
+    Select the component-wise minimum of two packed half-precision float inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_min_i16:
+
+**v_pk_min_i16**
+    Select the component-wise minimum of two packed signed 16-bit integer inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_min_u16:
+
+**v_pk_min_u16**
+    Select the component-wise minimum of two packed unsigned 16-bit integer inputs and store the selected values into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_minimum3_f16:
+
+**v_pk_minimum3_f16**
+    Select the component-wise IEEE minimum() of three half-precision float inputs and store the result into a vector register.A signaling NaN in either argument is propagated to the result.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mov_b32:
+
+**v_pk_mov_b32**
+    Move data from two vector inputs into two vector registers.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mul_f16:
+
+**v_pk_mul_f16**
+    Multiply two packed half-precision float inputs component-wise and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mul_f32:
+
+**v_pk_mul_f32**
+    Multiply two packed single-precision float inputs component-wise and store the result into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_mul_lo_u16:
+
+**v_pk_mul_lo_u16**
+    Multiply two packed unsigned 16-bit integer inputs component-wise and store the low bits of each resulting component into a vector register.
+
+.. _amdgpu_synid_gfx950_op_v_pk_sub_i16:
+
+**v_pk_sub_i16**
+    Subtract the second packed signed 16-bit integer input from the first input component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_pk_sub_u16:
+
+**v_pk_sub_u16**
+    Subtract the second packed unsigned 16-bit integer input from the first input component-wise and store the result into a vector register.  No carry-in or carry-out support.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x128_bf8_bf8:
+
+**v_smfmac_f32_16x16x128_bf8_bf8**
+    Multiply the 16x128 sparse matrix in the first input by the 128x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x128) * B (128x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x128_bf8_fp8:
+
+**v_smfmac_f32_16x16x128_bf8_fp8**
+    Multiply the 16x128 sparse matrix in the first input by the 128x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x128) * B (128x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x128_fp8_bf8:
+
+**v_smfmac_f32_16x16x128_fp8_bf8**
+    Multiply the 16x128 sparse matrix in the first input by the 128x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x128) * B (128x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x128_fp8_fp8:
+
+**v_smfmac_f32_16x16x128_fp8_fp8**
+    Multiply the 16x128 sparse matrix in the first input by the 128x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x128) * B (128x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x32_bf16:
+
+**v_smfmac_f32_16x16x32_bf16**
+    Multiply the 16x32 sparse matrix in the first input by the 32x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x32) * B (32x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF16 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF16 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x32_f16:
+
+**v_smfmac_f32_16x16x32_f16**
+    Multiply the 16x32 sparse matrix in the first input by the 32x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x32) * B (32x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in half-precision float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in half-precision float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_bf16:
+
+**v_smfmac_f32_16x16x64_bf16**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF16 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF16 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_bf8_bf8:
+
+**v_smfmac_f32_16x16x64_bf8_bf8**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_bf8_fp8:
+
+**v_smfmac_f32_16x16x64_bf8_fp8**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_f16:
+
+**v_smfmac_f32_16x16x64_f16**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in half-precision float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in half-precision float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_fp8_bf8:
+
+**v_smfmac_f32_16x16x64_fp8_bf8**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_16x16x64_fp8_fp8:
+
+**v_smfmac_f32_16x16x64_fp8_fp8**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x16_bf16:
+
+**v_smfmac_f32_32x32x16_bf16**
+    Multiply the 32x16 sparse matrix in the first input by the 16x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x16) * B (16x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF16 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF16 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x16_f16:
+
+**v_smfmac_f32_32x32x16_f16**
+    Multiply the 32x16 sparse matrix in the first input by the 16x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x16) * B (16x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in half-precision float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in half-precision float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_bf16:
+
+**v_smfmac_f32_32x32x32_bf16**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF16 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF16 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_bf8_bf8:
+
+**v_smfmac_f32_32x32x32_bf8_bf8**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_bf8_fp8:
+
+**v_smfmac_f32_32x32x32_bf8_fp8**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_f16:
+
+**v_smfmac_f32_32x32x32_f16**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in half-precision float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in half-precision float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_fp8_bf8:
+
+**v_smfmac_f32_32x32x32_fp8_bf8**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x32_fp8_fp8:
+
+**v_smfmac_f32_32x32x32_fp8_fp8**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x64_bf8_bf8:
+
+**v_smfmac_f32_32x32x64_bf8_bf8**
+    Multiply the 32x64 sparse matrix in the first input by the 64x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x64) * B (64x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x64_bf8_fp8:
+
+**v_smfmac_f32_32x32x64_bf8_fp8**
+    Multiply the 32x64 sparse matrix in the first input by the 64x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x64) * B (64x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in BF8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x64_fp8_bf8:
+
+**v_smfmac_f32_32x32x64_fp8_bf8**
+    Multiply the 32x64 sparse matrix in the first input by the 64x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x64) * B (64x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in BF8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_f32_32x32x64_fp8_fp8:
+
+**v_smfmac_f32_32x32x64_fp8_fp8**
+    Multiply the 32x64 sparse matrix in the first input by the 64x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x64) * B (64x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in FP8 float format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in FP8 float format.  Matrix D is single-precision float format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_i32_16x16x128_i8:
+
+**v_smfmac_i32_16x16x128_i8**
+    Multiply the 16x128 sparse matrix in the first input by the 128x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x128) * B (128x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in signed 8-bit integer format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in signed 8-bit integer format.  Matrix D is signed 32-bit integer format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_i32_16x16x64_i8:
+
+**v_smfmac_i32_16x16x64_i8**
+    Multiply the 16x64 sparse matrix in the first input by the 64x16 matrix in the second input and accumulate the result into the 16x16 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 16x64) * B (64x16) + D (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in signed 8-bit integer format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in signed 8-bit integer format.  Matrix D is signed 32-bit integer format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_i32_32x32x32_i8:
+
+**v_smfmac_i32_32x32x32_i8**
+    Multiply the 32x32 sparse matrix in the first input by the 32x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x32) * B (32x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in signed 8-bit integer format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in signed 8-bit integer format.  Matrix D is signed 32-bit integer format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+.. _amdgpu_synid_gfx950_op_v_smfmac_i32_32x32x64_i8:
+
+**v_smfmac_i32_32x32x64_i8**
+    Multiply the 32x64 sparse matrix in the first input by the 64x32 matrix in the second input and accumulate the result into the 32x32 matrix stored in the destination registers using fused multiply add.  Sparse indexes for the first matrix are given in the third input.  @code D = A (sparse 32x64) * B (64x32) + D (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A is a sparse matrix in signed 8-bit integer format, consuming half the physical storage of a dense matrix with same dimensions.  Matrix B is a dense matrix in signed 8-bit integer format.  Matrix D is signed 32-bit integer format and is both the output and the accumulate input.  2 out of every 4 elements on the K axis of matrix A are zero.  The sparse indexes are used to determine which 2 elements are zero.
+
+VOP3PX2
+-------
+
+.. _amdgpu_synid_gfx950_op_v_mfma_scale_f32_16x16x128_f8f6f4:
+
+**v_mfma_scale_f32_16x16x128_f8f6f4**
+    Multiply the 16x128 matrix in the first input by the 128x16 matrix in the second input and add the 16x16 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (16x128) * B (128x16) + C (16x16) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A may be one of several small float formats determined by CBSZ.  Matrix B may be one of several small float formats determined by BLGP.  The formats are selected via the following table::
+
+        0 	FP8 E4M3
+        1   	FP8 E5M2
+        2   	FP6 E2M3
+        3   	FP6 E3M2
+        4   	FP4 E2M1
+
+    Matrices C and D are single-precision float format.  Scale values come from the last two operands of the instruction.  The scale inputs consist of four sets of scale values distributed across 64 lanes.  OPSEL and OPSEL_HI are used to determine which set of scale values are used for Matrix A and Matrix B.  @code\T { OPSEL_HI[0], OPSEL[0] } sets Matrix A scale values
+ { OPSEL_HI[1], OPSEL[1] } sets Matrix B scale values
+ 
+ 00: use byte 0 of each lane
+ 01: use byte 1 of each lane
+ 10: use byte 2 of each lane
+ 11: use byte 3 of each lane
+ @text  If a scale input is a scalar operand then a single scale value is used for all matrix values.  The scale value comes from bits [30:23] of the scalar input.
+
+.. _amdgpu_synid_gfx950_op_v_mfma_scale_f32_32x32x64_f8f6f4:
+
+**v_mfma_scale_f32_32x32x64_f8f6f4**
+    Multiply the 32x64 matrix in the first input by the 64x32 matrix in the second input and add the 32x32 matrix in the third input using fused multiply add.  Store the resulting matrix into vector registers.  @code D = A (32x64) * B (64x32) + C (32x32) @text  Each operand contains a single matrix whose elements are distributed across all lanes of the wave.  A single matrix multiply is computed and the row-column dot products are distributed across the vector ALU for higher performance.  Matrix A may be one of several small float formats determined by CBSZ.  Matrix B may be one of several small float formats determined by BLGP.  The formats are selected via the following table::
+
+        0 	FP8 E4M3
+        1   	FP8 E5M2
+        2   	FP6 E2M3
+        3   	FP6 E3M2
+        4   	FP4 E2M1
+
+    Matrices C and D are single-precision float format.  Scale values come from the last two operands of the instruction.  The scale inputs consist of four sets of scale values distributed across 64 lanes.  OPSEL and OPSEL_HI are used to determine which set of scale values are used for Matrix A and Matrix B.  @code\T { OPSEL_HI[0], OPSEL[0] } sets Matrix A scale values
+ { OPSEL_HI[1], OPSEL[1] } sets Matrix B scale values
+ 
+ 00: use byte 0 of each lane
+ 01: use byte 1 of each lane
+ 10: use byte 2 of each lane
+ 11: use byte 3 of each lane
+ @text  If a scale input is a scalar operand then a single scale value is used for all matrix values.  The scale value comes from bits [30:23] of the scalar input.
+
+VOPC
+----
+
+.. _amdgpu_synid_gfx950_op_v_cmp_class_f16:
+
+**v_cmp_class_f16**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a half-precision float, and set the per-lane condition code to the result.  Store the result into  VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmp_class_f16_sdwa:
+
+**v_cmp_class_f16_sdwa**
+    See v_cmp_class_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_class_f32:
+
+**v_cmp_class_f32**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a single-precision float, and set the per-lane condition code to the result.  Store the result into  VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmp_class_f32_sdwa:
+
+**v_cmp_class_f32_sdwa**
+    See v_cmp_class_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_class_f64:
+
+**v_cmp_class_f64**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a double-precision float, and set the per-lane condition code to the result.  Store the result into  VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_f16:
+
+**v_cmp_eq_f16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_f16_sdwa:
+
+**v_cmp_eq_f16_sdwa**
+    See v_cmp_eq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_f32:
+
+**v_cmp_eq_f32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_f32_sdwa:
+
+**v_cmp_eq_f32_sdwa**
+    See v_cmp_eq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_f64:
+
+**v_cmp_eq_f64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_i16:
+
+**v_cmp_eq_i16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_i16_sdwa:
+
+**v_cmp_eq_i16_sdwa**
+    See v_cmp_eq_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_i32:
+
+**v_cmp_eq_i32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_i32_sdwa:
+
+**v_cmp_eq_i32_sdwa**
+    See v_cmp_eq_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_i64:
+
+**v_cmp_eq_i64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_u16:
+
+**v_cmp_eq_u16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_u16_sdwa:
+
+**v_cmp_eq_u16_sdwa**
+    See v_cmp_eq_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_u32:
+
+**v_cmp_eq_u32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_u32_sdwa:
+
+**v_cmp_eq_u32_sdwa**
+    See v_cmp_eq_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_eq_u64:
+
+**v_cmp_eq_u64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_f16:
+
+**v_cmp_f_f16**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_f16_sdwa:
+
+**v_cmp_f_f16_sdwa**
+    See v_cmp_f_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_f32:
+
+**v_cmp_f_f32**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_f32_sdwa:
+
+**v_cmp_f_f32_sdwa**
+    See v_cmp_f_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_f64:
+
+**v_cmp_f_f64**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_i16:
+
+**v_cmp_f_i16**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_i16_sdwa:
+
+**v_cmp_f_i16_sdwa**
+    See v_cmp_f_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_i32:
+
+**v_cmp_f_i32**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_i32_sdwa:
+
+**v_cmp_f_i32_sdwa**
+    See v_cmp_f_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_i64:
+
+**v_cmp_f_i64**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_u16:
+
+**v_cmp_f_u16**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_u16_sdwa:
+
+**v_cmp_f_u16_sdwa**
+    See v_cmp_f_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_u32:
+
+**v_cmp_f_u32**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_u32_sdwa:
+
+**v_cmp_f_u32_sdwa**
+    See v_cmp_f_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_f_u64:
+
+**v_cmp_f_u64**
+    Set the per-lane condition code to 0. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_f16:
+
+**v_cmp_ge_f16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_f16_sdwa:
+
+**v_cmp_ge_f16_sdwa**
+    See v_cmp_ge_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_f32:
+
+**v_cmp_ge_f32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_f32_sdwa:
+
+**v_cmp_ge_f32_sdwa**
+    See v_cmp_ge_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_f64:
+
+**v_cmp_ge_f64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_i16:
+
+**v_cmp_ge_i16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_i16_sdwa:
+
+**v_cmp_ge_i16_sdwa**
+    See v_cmp_ge_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_i32:
+
+**v_cmp_ge_i32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_i32_sdwa:
+
+**v_cmp_ge_i32_sdwa**
+    See v_cmp_ge_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_i64:
+
+**v_cmp_ge_i64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_u16:
+
+**v_cmp_ge_u16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_u16_sdwa:
+
+**v_cmp_ge_u16_sdwa**
+    See v_cmp_ge_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_u32:
+
+**v_cmp_ge_u32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_u32_sdwa:
+
+**v_cmp_ge_u32_sdwa**
+    See v_cmp_ge_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ge_u64:
+
+**v_cmp_ge_u64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_f16:
+
+**v_cmp_gt_f16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_f16_sdwa:
+
+**v_cmp_gt_f16_sdwa**
+    See v_cmp_gt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_f32:
+
+**v_cmp_gt_f32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_f32_sdwa:
+
+**v_cmp_gt_f32_sdwa**
+    See v_cmp_gt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_f64:
+
+**v_cmp_gt_f64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_i16:
+
+**v_cmp_gt_i16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_i16_sdwa:
+
+**v_cmp_gt_i16_sdwa**
+    See v_cmp_gt_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_i32:
+
+**v_cmp_gt_i32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_i32_sdwa:
+
+**v_cmp_gt_i32_sdwa**
+    See v_cmp_gt_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_i64:
+
+**v_cmp_gt_i64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_u16:
+
+**v_cmp_gt_u16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_u16_sdwa:
+
+**v_cmp_gt_u16_sdwa**
+    See v_cmp_gt_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_u32:
+
+**v_cmp_gt_u32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_u32_sdwa:
+
+**v_cmp_gt_u32_sdwa**
+    See v_cmp_gt_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_gt_u64:
+
+**v_cmp_gt_u64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_f16:
+
+**v_cmp_le_f16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_f16_sdwa:
+
+**v_cmp_le_f16_sdwa**
+    See v_cmp_le_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_f32:
+
+**v_cmp_le_f32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_f32_sdwa:
+
+**v_cmp_le_f32_sdwa**
+    See v_cmp_le_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_f64:
+
+**v_cmp_le_f64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_i16:
+
+**v_cmp_le_i16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_i16_sdwa:
+
+**v_cmp_le_i16_sdwa**
+    See v_cmp_le_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_i32:
+
+**v_cmp_le_i32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_i32_sdwa:
+
+**v_cmp_le_i32_sdwa**
+    See v_cmp_le_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_i64:
+
+**v_cmp_le_i64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_u16:
+
+**v_cmp_le_u16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_u16_sdwa:
+
+**v_cmp_le_u16_sdwa**
+    See v_cmp_le_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_u32:
+
+**v_cmp_le_u32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_u32_sdwa:
+
+**v_cmp_le_u32_sdwa**
+    See v_cmp_le_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_le_u64:
+
+**v_cmp_le_u64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lg_f16:
+
+**v_cmp_lg_f16**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lg_f16_sdwa:
+
+**v_cmp_lg_f16_sdwa**
+    See v_cmp_lg_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lg_f32:
+
+**v_cmp_lg_f32**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lg_f32_sdwa:
+
+**v_cmp_lg_f32_sdwa**
+    See v_cmp_lg_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lg_f64:
+
+**v_cmp_lg_f64**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_f16:
+
+**v_cmp_lt_f16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_f16_sdwa:
+
+**v_cmp_lt_f16_sdwa**
+    See v_cmp_lt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_f32:
+
+**v_cmp_lt_f32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_f32_sdwa:
+
+**v_cmp_lt_f32_sdwa**
+    See v_cmp_lt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_f64:
+
+**v_cmp_lt_f64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_i16:
+
+**v_cmp_lt_i16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_i16_sdwa:
+
+**v_cmp_lt_i16_sdwa**
+    See v_cmp_lt_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_i32:
+
+**v_cmp_lt_i32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_i32_sdwa:
+
+**v_cmp_lt_i32_sdwa**
+    See v_cmp_lt_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_i64:
+
+**v_cmp_lt_i64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_u16:
+
+**v_cmp_lt_u16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_u16_sdwa:
+
+**v_cmp_lt_u16_sdwa**
+    See v_cmp_lt_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_u32:
+
+**v_cmp_lt_u32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_u32_sdwa:
+
+**v_cmp_lt_u32_sdwa**
+    See v_cmp_lt_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_lt_u64:
+
+**v_cmp_lt_u64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_i16:
+
+**v_cmp_ne_i16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_i16_sdwa:
+
+**v_cmp_ne_i16_sdwa**
+    See v_cmp_ne_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_i32:
+
+**v_cmp_ne_i32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_i32_sdwa:
+
+**v_cmp_ne_i32_sdwa**
+    See v_cmp_ne_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_i64:
+
+**v_cmp_ne_i64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_u16:
+
+**v_cmp_ne_u16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_u16_sdwa:
+
+**v_cmp_ne_u16_sdwa**
+    See v_cmp_ne_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_u32:
+
+**v_cmp_ne_u32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_u32_sdwa:
+
+**v_cmp_ne_u32_sdwa**
+    See v_cmp_ne_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ne_u64:
+
+**v_cmp_ne_u64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_neq_f16:
+
+**v_cmp_neq_f16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_neq_f16_sdwa:
+
+**v_cmp_neq_f16_sdwa**
+    See v_cmp_neq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_neq_f32:
+
+**v_cmp_neq_f32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_neq_f32_sdwa:
+
+**v_cmp_neq_f32_sdwa**
+    See v_cmp_neq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_neq_f64:
+
+**v_cmp_neq_f64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nge_f16:
+
+**v_cmp_nge_f16**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nge_f16_sdwa:
+
+**v_cmp_nge_f16_sdwa**
+    See v_cmp_nge_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nge_f32:
+
+**v_cmp_nge_f32**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nge_f32_sdwa:
+
+**v_cmp_nge_f32_sdwa**
+    See v_cmp_nge_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nge_f64:
+
+**v_cmp_nge_f64**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ngt_f16:
+
+**v_cmp_ngt_f16**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ngt_f16_sdwa:
+
+**v_cmp_ngt_f16_sdwa**
+    See v_cmp_ngt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ngt_f32:
+
+**v_cmp_ngt_f32**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ngt_f32_sdwa:
+
+**v_cmp_ngt_f32_sdwa**
+    See v_cmp_ngt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_ngt_f64:
+
+**v_cmp_ngt_f64**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nle_f16:
+
+**v_cmp_nle_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nle_f16_sdwa:
+
+**v_cmp_nle_f16_sdwa**
+    See v_cmp_nle_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nle_f32:
+
+**v_cmp_nle_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nle_f32_sdwa:
+
+**v_cmp_nle_f32_sdwa**
+    See v_cmp_nle_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nle_f64:
+
+**v_cmp_nle_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlg_f16:
+
+**v_cmp_nlg_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlg_f16_sdwa:
+
+**v_cmp_nlg_f16_sdwa**
+    See v_cmp_nlg_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlg_f32:
+
+**v_cmp_nlg_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlg_f32_sdwa:
+
+**v_cmp_nlg_f32_sdwa**
+    See v_cmp_nlg_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlg_f64:
+
+**v_cmp_nlg_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlt_f16:
+
+**v_cmp_nlt_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlt_f16_sdwa:
+
+**v_cmp_nlt_f16_sdwa**
+    See v_cmp_nlt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlt_f32:
+
+**v_cmp_nlt_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlt_f32_sdwa:
+
+**v_cmp_nlt_f32_sdwa**
+    See v_cmp_nlt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_nlt_f64:
+
+**v_cmp_nlt_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_o_f16:
+
+**v_cmp_o_f16**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_o_f16_sdwa:
+
+**v_cmp_o_f16_sdwa**
+    See v_cmp_o_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_o_f32:
+
+**v_cmp_o_f32**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_o_f32_sdwa:
+
+**v_cmp_o_f32_sdwa**
+    See v_cmp_o_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_o_f64:
+
+**v_cmp_o_f64**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_i16:
+
+**v_cmp_t_i16**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_i16_sdwa:
+
+**v_cmp_t_i16_sdwa**
+    See v_cmp_t_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_i32:
+
+**v_cmp_t_i32**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_i32_sdwa:
+
+**v_cmp_t_i32_sdwa**
+    See v_cmp_t_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_i64:
+
+**v_cmp_t_i64**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_u16:
+
+**v_cmp_t_u16**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_u16_sdwa:
+
+**v_cmp_t_u16_sdwa**
+    See v_cmp_t_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_u32:
+
+**v_cmp_t_u32**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_u32_sdwa:
+
+**v_cmp_t_u32_sdwa**
+    See v_cmp_t_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_t_u64:
+
+**v_cmp_t_u64**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_tru_f16:
+
+**v_cmp_tru_f16**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_tru_f16_sdwa:
+
+**v_cmp_tru_f16_sdwa**
+    See v_cmp_tru_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_tru_f32:
+
+**v_cmp_tru_f32**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_tru_f32_sdwa:
+
+**v_cmp_tru_f32_sdwa**
+    See v_cmp_tru_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_tru_f64:
+
+**v_cmp_tru_f64**
+    Set the per-lane condition code to 1. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_u_f16:
+
+**v_cmp_u_f16**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_u_f16_sdwa:
+
+**v_cmp_u_f16_sdwa**
+    See v_cmp_u_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_u_f32:
+
+**v_cmp_u_f32**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_u_f32_sdwa:
+
+**v_cmp_u_f32_sdwa**
+    See v_cmp_u_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmp_u_f64:
+
+**v_cmp_u_f64**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into  VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_class_f16:
+
+**v_cmpx_class_f16**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a half-precision float, and set the per-lane condition code to the result.  Store the result into the EXEC mask and to VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_class_f16_sdwa:
+
+**v_cmpx_class_f16_sdwa**
+    See v_cmpx_class_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_class_f32:
+
+**v_cmpx_class_f32**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a single-precision float, and set the per-lane condition code to the result.  Store the result into the EXEC mask and to VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_class_f32_sdwa:
+
+**v_cmpx_class_f32_sdwa**
+    See v_cmpx_class_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_class_f64:
+
+**v_cmpx_class_f64**
+    Evaluate the IEEE numeric class function specified as a 10 bit mask in the second input on the first input, a double-precision float, and set the per-lane condition code to the result.  Store the result into the EXEC mask and to VCC or a scalar register.  The IEEE class function reports true if the floating point value is <em>any</> of the numeric types selected in the 10 bit mask according to the following list::
+
+        S1.u[0] 	value is a signaling NAN.
+        S1.u[1] 	value is a quiet NAN.
+        S1.u[2] 	value is negative infinity.
+        S1.u[3] 	value is a negative normal value.
+        S1.u[4] 	value is a negative denormal value.
+        S1.u[5] 	value is negative zero.
+        S1.u[6] 	value is positive zero.
+        S1.u[7] 	value is a positive denormal value.
+        S1.u[8] 	value is a positive normal value.
+        S1.u[9] 	value is positive infinity.
+
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_f16:
+
+**v_cmpx_eq_f16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_f16_sdwa:
+
+**v_cmpx_eq_f16_sdwa**
+    See v_cmpx_eq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_f32:
+
+**v_cmpx_eq_f32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_f32_sdwa:
+
+**v_cmpx_eq_f32_sdwa**
+    See v_cmpx_eq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_f64:
+
+**v_cmpx_eq_f64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_i16:
+
+**v_cmpx_eq_i16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_i16_sdwa:
+
+**v_cmpx_eq_i16_sdwa**
+    See v_cmpx_eq_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_i32:
+
+**v_cmpx_eq_i32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_i32_sdwa:
+
+**v_cmpx_eq_i32_sdwa**
+    See v_cmpx_eq_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_i64:
+
+**v_cmpx_eq_i64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_u16:
+
+**v_cmpx_eq_u16**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_u16_sdwa:
+
+**v_cmpx_eq_u16_sdwa**
+    See v_cmpx_eq_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_u32:
+
+**v_cmpx_eq_u32**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_u32_sdwa:
+
+**v_cmpx_eq_u32_sdwa**
+    See v_cmpx_eq_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_eq_u64:
+
+**v_cmpx_eq_u64**
+    Set the per-lane condition code to 1 iff the first input is equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_f16:
+
+**v_cmpx_f_f16**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_f16_sdwa:
+
+**v_cmpx_f_f16_sdwa**
+    See v_cmpx_f_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_f32:
+
+**v_cmpx_f_f32**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_f32_sdwa:
+
+**v_cmpx_f_f32_sdwa**
+    See v_cmpx_f_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_f64:
+
+**v_cmpx_f_f64**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_i16:
+
+**v_cmpx_f_i16**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_i16_sdwa:
+
+**v_cmpx_f_i16_sdwa**
+    See v_cmpx_f_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_i32:
+
+**v_cmpx_f_i32**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_i32_sdwa:
+
+**v_cmpx_f_i32_sdwa**
+    See v_cmpx_f_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_i64:
+
+**v_cmpx_f_i64**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_u16:
+
+**v_cmpx_f_u16**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_u16_sdwa:
+
+**v_cmpx_f_u16_sdwa**
+    See v_cmpx_f_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_u32:
+
+**v_cmpx_f_u32**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_u32_sdwa:
+
+**v_cmpx_f_u32_sdwa**
+    See v_cmpx_f_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_f_u64:
+
+**v_cmpx_f_u64**
+    Set the per-lane condition code to 0. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_f16:
+
+**v_cmpx_ge_f16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_f16_sdwa:
+
+**v_cmpx_ge_f16_sdwa**
+    See v_cmpx_ge_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_f32:
+
+**v_cmpx_ge_f32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_f32_sdwa:
+
+**v_cmpx_ge_f32_sdwa**
+    See v_cmpx_ge_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_f64:
+
+**v_cmpx_ge_f64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_i16:
+
+**v_cmpx_ge_i16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_i16_sdwa:
+
+**v_cmpx_ge_i16_sdwa**
+    See v_cmpx_ge_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_i32:
+
+**v_cmpx_ge_i32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_i32_sdwa:
+
+**v_cmpx_ge_i32_sdwa**
+    See v_cmpx_ge_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_i64:
+
+**v_cmpx_ge_i64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_u16:
+
+**v_cmpx_ge_u16**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_u16_sdwa:
+
+**v_cmpx_ge_u16_sdwa**
+    See v_cmpx_ge_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_u32:
+
+**v_cmpx_ge_u32**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_u32_sdwa:
+
+**v_cmpx_ge_u32_sdwa**
+    See v_cmpx_ge_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ge_u64:
+
+**v_cmpx_ge_u64**
+    Set the per-lane condition code to 1 iff the first input is greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_f16:
+
+**v_cmpx_gt_f16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_f16_sdwa:
+
+**v_cmpx_gt_f16_sdwa**
+    See v_cmpx_gt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_f32:
+
+**v_cmpx_gt_f32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_f32_sdwa:
+
+**v_cmpx_gt_f32_sdwa**
+    See v_cmpx_gt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_f64:
+
+**v_cmpx_gt_f64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_i16:
+
+**v_cmpx_gt_i16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_i16_sdwa:
+
+**v_cmpx_gt_i16_sdwa**
+    See v_cmpx_gt_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_i32:
+
+**v_cmpx_gt_i32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_i32_sdwa:
+
+**v_cmpx_gt_i32_sdwa**
+    See v_cmpx_gt_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_i64:
+
+**v_cmpx_gt_i64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_u16:
+
+**v_cmpx_gt_u16**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_u16_sdwa:
+
+**v_cmpx_gt_u16_sdwa**
+    See v_cmpx_gt_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_u32:
+
+**v_cmpx_gt_u32**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_u32_sdwa:
+
+**v_cmpx_gt_u32_sdwa**
+    See v_cmpx_gt_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_gt_u64:
+
+**v_cmpx_gt_u64**
+    Set the per-lane condition code to 1 iff the first input is greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_f16:
+
+**v_cmpx_le_f16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_f16_sdwa:
+
+**v_cmpx_le_f16_sdwa**
+    See v_cmpx_le_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_f32:
+
+**v_cmpx_le_f32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_f32_sdwa:
+
+**v_cmpx_le_f32_sdwa**
+    See v_cmpx_le_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_f64:
+
+**v_cmpx_le_f64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_i16:
+
+**v_cmpx_le_i16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_i16_sdwa:
+
+**v_cmpx_le_i16_sdwa**
+    See v_cmpx_le_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_i32:
+
+**v_cmpx_le_i32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_i32_sdwa:
+
+**v_cmpx_le_i32_sdwa**
+    See v_cmpx_le_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_i64:
+
+**v_cmpx_le_i64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_u16:
+
+**v_cmpx_le_u16**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_u16_sdwa:
+
+**v_cmpx_le_u16_sdwa**
+    See v_cmpx_le_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_u32:
+
+**v_cmpx_le_u32**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_u32_sdwa:
+
+**v_cmpx_le_u32_sdwa**
+    See v_cmpx_le_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_le_u64:
+
+**v_cmpx_le_u64**
+    Set the per-lane condition code to 1 iff the first input is less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lg_f16:
+
+**v_cmpx_lg_f16**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lg_f16_sdwa:
+
+**v_cmpx_lg_f16_sdwa**
+    See v_cmpx_lg_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lg_f32:
+
+**v_cmpx_lg_f32**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lg_f32_sdwa:
+
+**v_cmpx_lg_f32_sdwa**
+    See v_cmpx_lg_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lg_f64:
+
+**v_cmpx_lg_f64**
+    Set the per-lane condition code to 1 iff the first input is less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_f16:
+
+**v_cmpx_lt_f16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_f16_sdwa:
+
+**v_cmpx_lt_f16_sdwa**
+    See v_cmpx_lt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_f32:
+
+**v_cmpx_lt_f32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_f32_sdwa:
+
+**v_cmpx_lt_f32_sdwa**
+    See v_cmpx_lt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_f64:
+
+**v_cmpx_lt_f64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_i16:
+
+**v_cmpx_lt_i16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_i16_sdwa:
+
+**v_cmpx_lt_i16_sdwa**
+    See v_cmpx_lt_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_i32:
+
+**v_cmpx_lt_i32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_i32_sdwa:
+
+**v_cmpx_lt_i32_sdwa**
+    See v_cmpx_lt_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_i64:
+
+**v_cmpx_lt_i64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_u16:
+
+**v_cmpx_lt_u16**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_u16_sdwa:
+
+**v_cmpx_lt_u16_sdwa**
+    See v_cmpx_lt_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_u32:
+
+**v_cmpx_lt_u32**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_u32_sdwa:
+
+**v_cmpx_lt_u32_sdwa**
+    See v_cmpx_lt_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_lt_u64:
+
+**v_cmpx_lt_u64**
+    Set the per-lane condition code to 1 iff the first input is less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_i16:
+
+**v_cmpx_ne_i16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_i16_sdwa:
+
+**v_cmpx_ne_i16_sdwa**
+    See v_cmpx_ne_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_i32:
+
+**v_cmpx_ne_i32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_i32_sdwa:
+
+**v_cmpx_ne_i32_sdwa**
+    See v_cmpx_ne_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_i64:
+
+**v_cmpx_ne_i64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_u16:
+
+**v_cmpx_ne_u16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_u16_sdwa:
+
+**v_cmpx_ne_u16_sdwa**
+    See v_cmpx_ne_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_u32:
+
+**v_cmpx_ne_u32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_u32_sdwa:
+
+**v_cmpx_ne_u32_sdwa**
+    See v_cmpx_ne_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ne_u64:
+
+**v_cmpx_ne_u64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_neq_f16:
+
+**v_cmpx_neq_f16**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_neq_f16_sdwa:
+
+**v_cmpx_neq_f16_sdwa**
+    See v_cmpx_neq_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_neq_f32:
+
+**v_cmpx_neq_f32**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_neq_f32_sdwa:
+
+**v_cmpx_neq_f32_sdwa**
+    See v_cmpx_neq_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_neq_f64:
+
+**v_cmpx_neq_f64**
+    Set the per-lane condition code to 1 iff the first input is not equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nge_f16:
+
+**v_cmpx_nge_f16**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nge_f16_sdwa:
+
+**v_cmpx_nge_f16_sdwa**
+    See v_cmpx_nge_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nge_f32:
+
+**v_cmpx_nge_f32**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nge_f32_sdwa:
+
+**v_cmpx_nge_f32_sdwa**
+    See v_cmpx_nge_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nge_f64:
+
+**v_cmpx_nge_f64**
+    Set the per-lane condition code to 1 iff the first input is not greater than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ngt_f16:
+
+**v_cmpx_ngt_f16**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ngt_f16_sdwa:
+
+**v_cmpx_ngt_f16_sdwa**
+    See v_cmpx_ngt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ngt_f32:
+
+**v_cmpx_ngt_f32**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ngt_f32_sdwa:
+
+**v_cmpx_ngt_f32_sdwa**
+    See v_cmpx_ngt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_ngt_f64:
+
+**v_cmpx_ngt_f64**
+    Set the per-lane condition code to 1 iff the first input is not greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nle_f16:
+
+**v_cmpx_nle_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nle_f16_sdwa:
+
+**v_cmpx_nle_f16_sdwa**
+    See v_cmpx_nle_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nle_f32:
+
+**v_cmpx_nle_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nle_f32_sdwa:
+
+**v_cmpx_nle_f32_sdwa**
+    See v_cmpx_nle_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nle_f64:
+
+**v_cmpx_nle_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than or equal to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlg_f16:
+
+**v_cmpx_nlg_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlg_f16_sdwa:
+
+**v_cmpx_nlg_f16_sdwa**
+    See v_cmpx_nlg_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlg_f32:
+
+**v_cmpx_nlg_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlg_f32_sdwa:
+
+**v_cmpx_nlg_f32_sdwa**
+    See v_cmpx_nlg_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlg_f64:
+
+**v_cmpx_nlg_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than or greater than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlt_f16:
+
+**v_cmpx_nlt_f16**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlt_f16_sdwa:
+
+**v_cmpx_nlt_f16_sdwa**
+    See v_cmpx_nlt_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlt_f32:
+
+**v_cmpx_nlt_f32**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlt_f32_sdwa:
+
+**v_cmpx_nlt_f32_sdwa**
+    See v_cmpx_nlt_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_nlt_f64:
+
+**v_cmpx_nlt_f64**
+    Set the per-lane condition code to 1 iff the first input is not less than the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_o_f16:
+
+**v_cmpx_o_f16**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_o_f16_sdwa:
+
+**v_cmpx_o_f16_sdwa**
+    See v_cmpx_o_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_o_f32:
+
+**v_cmpx_o_f32**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_o_f32_sdwa:
+
+**v_cmpx_o_f32_sdwa**
+    See v_cmpx_o_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_o_f64:
+
+**v_cmpx_o_f64**
+    Set the per-lane condition code to 1 iff the first input is orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_i16:
+
+**v_cmpx_t_i16**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_i16_sdwa:
+
+**v_cmpx_t_i16_sdwa**
+    See v_cmpx_t_i16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_i32:
+
+**v_cmpx_t_i32**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_i32_sdwa:
+
+**v_cmpx_t_i32_sdwa**
+    See v_cmpx_t_i32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_i64:
+
+**v_cmpx_t_i64**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_u16:
+
+**v_cmpx_t_u16**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_u16_sdwa:
+
+**v_cmpx_t_u16_sdwa**
+    See v_cmpx_t_u16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_u32:
+
+**v_cmpx_t_u32**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_u32_sdwa:
+
+**v_cmpx_t_u32_sdwa**
+    See v_cmpx_t_u32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_t_u64:
+
+**v_cmpx_t_u64**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_tru_f16:
+
+**v_cmpx_tru_f16**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_tru_f16_sdwa:
+
+**v_cmpx_tru_f16_sdwa**
+    See v_cmpx_tru_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_tru_f32:
+
+**v_cmpx_tru_f32**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_tru_f32_sdwa:
+
+**v_cmpx_tru_f32_sdwa**
+    See v_cmpx_tru_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_tru_f64:
+
+**v_cmpx_tru_f64**
+    Set the per-lane condition code to 1. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_u_f16:
+
+**v_cmpx_u_f16**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_u_f16_sdwa:
+
+**v_cmpx_u_f16_sdwa**
+    See v_cmpx_u_f16.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_u_f32:
+
+**v_cmpx_u_f32**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_u_f32_sdwa:
+
+**v_cmpx_u_f32_sdwa**
+    See v_cmpx_u_f32.
+
+.. _amdgpu_synid_gfx950_op_v_cmpx_u_f64:
+
+**v_cmpx_u_f64**
+    Set the per-lane condition code to 1 iff the first input is not orderable to the second input. Store the result into the EXEC mask and to VCC or a scalar register.
+
