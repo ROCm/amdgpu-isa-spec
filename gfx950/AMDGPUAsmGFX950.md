@@ -15,11 +15,11 @@ This document describes the syntax of GFX950 instructions.
 
 ## Notation
 
-Notation used in this document is explained in the [instruction notation](AMDGPUOperandSyntax.md) document.
+Notation used in this document is explained in the [instruction notation](../AMDGPUOperandSyntax.md) document.
 
 ## Overview
 
-An overview of generic syntax and other features of AMDGPU instructions may be found in the [instructions overview](AMDGPUUsage.md) document.
+An overview of generic syntax and other features of AMDGPU instructions may be found in the [instructions overview](https://llvm.org/docs/AMDGPUUsage.html) document.
 
 ## Instructions
 
